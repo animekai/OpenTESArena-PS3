@@ -1,0 +1,77 @@
+../juego-original/OpenTESArena/src/Collision/Physics.cpp: In function 'JPH::CompoundShape* Physics::getCompoundShapeFromBody(const JPH::Body&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:14: error: 'Shape' is not a member of 'JPH'
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |              ^~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:21: error: 'baseShape' was not declared in this scope
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                     ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:49: error: 'Shape' in namespace 'JPH' does not name a type
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                 ^~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:54: error: expected '>' before '*' token
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                      ^
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:54: error: expected '(' before '*' token
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                      ^
+      |                                                      (
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:55: error: expected primary-expression before '>' token
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                       ^
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:62: error: 'const class JPH::Body' has no member named 'GetShape'
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                              ^~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:805:73: error: expected ')' before ';' token
+  805 |         JPH::Shape *baseShape = const_cast<JPH::Shape*>(body.GetShape());
+      |                                                                         ^
+      |                                                                         )
+In file included from ../juego-original/components/utilities/Buffer.h:6,
+                 from ../juego-original/components/utilities/Span.h:7,
+                 from ../juego-original/OpenTESArena/src/Collision/../Entities/../Assets/ArenaTypes.h:9,
+                 from ../juego-original/OpenTESArena/src/Collision/../Entities/EntityDefinition.h:10,
+                 from ../juego-original/OpenTESArena/src/Collision/../Entities/EntityUtils.h:6,
+                 from ../juego-original/OpenTESArena/src/Collision/../Entities/EntityInstance.h:6,
+                 from ../juego-original/OpenTESArena/src/Collision/Physics.h:8,
+                 from ../juego-original/OpenTESArena/src/Collision/Physics.cpp:4:
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:806:50: error: 'JPH::EShapeType' has not been declared
+  806 |         DebugAssert(baseShape->GetType() == JPH::EShapeType::Compound);
+      |                                                  ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp: In function 'JPH::CompoundShape* Physics::getCompoundShapeFromBodyID(JPH::BodyID, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:818:14: error: 'BodyLockWrite' is not a member of 'JPH'
+  818 |         JPH::BodyLockWrite lock(physicsSystem.GetBodyLockInterface(), bodyID);
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:819:14: error: 'lock' was not declared in this scope
+  819 |         if (!lock.Succeeded())
+      |              ^~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:824:42: error: 'lock' was not declared in this scope
+  824 |         JPH::Body &physicsCompoundBody = lock.GetBody();
+      |                                          ^~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp: In function 'JPH::StaticCompoundShape* Physics::getStaticCompoundShapeFromBody(const JPH::Body&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:831:32: error: 'class JPH::CompoundShape' has no member named 'GetSubType'
+  831 |         DebugAssert(baseShape->GetSubType() == JPH::EShapeSubType::StaticCompound);
+      |                                ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:831:53: error: 'JPH::EShapeSubType' has not been declared
+  831 |         DebugAssert(baseShape->GetSubType() == JPH::EShapeSubType::StaticCompound);
+      |                                                     ^~~~~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp: In function 'JPH::StaticCompoundShape* Physics::getStaticCompoundShapeFromBodyID(JPH::BodyID, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:840:32: error: 'class JPH::CompoundShape' has no member named 'GetSubType'
+  840 |         DebugAssert(baseShape->GetSubType() == JPH::EShapeSubType::StaticCompound);
+      |                                ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/Physics.cpp:840:53: error: 'JPH::EShapeSubType' has not been declared
+  840 |         DebugAssert(baseShape->GetSubType() == JPH::EShapeSubType::StaticCompound);
+      |                                                     ^~~~~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~

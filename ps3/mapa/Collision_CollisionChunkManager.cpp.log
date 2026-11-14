@@ -1,0 +1,142 @@
+In file included from ../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:10:
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:20:59: error: too many initializers for 'JPH::BroadPhaseLayer'
+   20 |         static constexpr JPH::BroadPhaseLayer NON_MOVING(0);
+      |                                                           ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:21:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   21 |         static constexpr JPH::BroadPhaseLayer MOVING(1);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:22:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   22 |         static constexpr JPH::BroadPhaseLayer SENSOR(2);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:23:65: error: too many initializers for 'JPH::BroadPhaseLayer'
+   23 |         static constexpr JPH::BroadPhaseLayer DEBUG_GHOST_MODE(3);
+      |                                                                 ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:24:83: error: 'const class JPH::BroadPhaseLayer' has no member named 'GetValue'
+   24 |         static const uint32_t NUM_LAYERS = static_cast<uint32_t>(DEBUG_GHOST_MODE.GetValue()) + 1;
+      |                                                                                   ^~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:30:14: error: 'bool PhysicsObjectLayerPairFilter::ShouldCollide(JPH::ObjectLayer, JPH::ObjectLayer) const' marked 'override', but does not override
+   30 |         bool ShouldCollide(JPH::ObjectLayer object1, JPH::ObjectLayer object2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:40:18: error: 'uint32_t PhysicsBroadPhaseLayerInterface::GetNumBroadPhaseLayers() const' marked 'override', but does not override
+   40 |         uint32_t GetNumBroadPhaseLayers() const override;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:41:30: error: 'JPH::BroadPhaseLayer PhysicsBroadPhaseLayerInterface::GetBroadPhaseLayer(JPH::ObjectLayer) const' marked 'override', but does not override
+   41 |         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer layer) const override;
+      |                              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:51:14: error: 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const' marked 'override', but does not override
+   51 |         bool ShouldCollide(JPH::ObjectLayer layer1, JPH::BroadPhaseLayer layer2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:26:17: error: 'JPH::BoxShapeSettings' has not been declared
+   26 |                 JPH::BoxShapeSettings *outBoxShapeSettings, JPH::Vec3 *outPosition, JPH::Quat *outRotation)
+      |                 ^~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:26:85: error: 'JPH::Quat' has not been declared
+   26 |                 JPH::BoxShapeSettings *outBoxShapeSettings, JPH::Vec3 *outPosition, JPH::Quat *outRotation)
+      |                                                                                     ^~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp: In function 'void {anonymous}::MakePhysicsColliderInitValues(SNInt, int, WEInt, SNInt, int, WEInt, const ChunkInt2&, const CollisionShapeDefinition&, VoxelShapeScaleType, double, bool, JPH::PhysicsSystem&, int*, JPH::Vec3*, int*)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:42:38: error: request for member 'mHalfExtent' in '* outBoxShapeSettings', which is of non-class type 'int'
+   42 |                 outBoxShapeSettings->mHalfExtent = JPH::Vec3(
+      |                                      ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:46:38: error: request for member 'mConvexRadius' in '* outBoxShapeSettings', which is of non-class type 'int'
+   46 |                 outBoxShapeSettings->mConvexRadius = static_cast<float>(Physics::BoxConvexRadius);
+      |                                      ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:59:37: error: 'JPH::Quat' has not been declared
+   59 |                 *outRotation = JPH::Quat::sRotation(JPH::Vec3Arg::sAxisY(), boxYRotation);
+      |                                     ^~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:59:58: error: 'JPH::Vec3Arg' has not been declared
+   59 |                 *outRotation = JPH::Quat::sRotation(JPH::Vec3Arg::sAxisY(), boxYRotation);
+      |                                                          ^~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp: In function 'JPH::BodyID {anonymous}::CreateChunkCompoundShape(const CollisionChunk&, double, CompoundShapeCategory, const VoxelChunk&, const VoxelBoxCombineChunk&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:68:22: error: 'StaticCompoundShapeSettings' is not a member of 'JPH'; did you mean 'StaticCompoundShape'?
+   68 |                 JPH::StaticCompoundShapeSettings compoundShapeSettings;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      StaticCompoundShape
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:69:17: error: 'compoundShapeSettings' was not declared in this scope
+   69 |                 compoundShapeSettings.SetEmbedded();
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:71:34: error: 'Ref' is not a member of 'JPH'
+   71 |                 std::vector<JPH::Ref<JPH::BoxShapeSettings>> boxShapeSettingsList; // Freed at end of scope
+      |                                  ^~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:71:43: error: 'BoxShapeSettings' is not a member of 'JPH'
+   71 |                 std::vector<JPH::Ref<JPH::BoxShapeSettings>> boxShapeSettingsList; // Freed at end of scope
+      |                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:71:43: error: template argument 1 is invalid
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:71:43: error: template argument 2 is invalid
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:71:59: error: expected unqualified-id before '>' token
+   71 |                 std::vector<JPH::Ref<JPH::BoxShapeSettings>> boxShapeSettingsList; // Freed at end of scope
+      |                                                           ^~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:130:25: error: 'boxShapeSettingsList' was not declared in this scope
+  130 |                         boxShapeSettingsList.emplace_back(new JPH::BoxShapeSettings());
+      |                         ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:130:63: error: expected type-specifier
+  130 |                         boxShapeSettingsList.emplace_back(new JPH::BoxShapeSettings());
+      |                                                               ^~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:131:30: error: 'BoxShapeSettings' is not a member of 'JPH'
+  131 |                         JPH::BoxShapeSettings *boxShapeSettings = boxShapeSettingsList.back().GetPtr();
+      |                              ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:131:48: error: 'boxShapeSettings' was not declared in this scope
+  131 |                         JPH::BoxShapeSettings *boxShapeSettings = boxShapeSettingsList.back().GetPtr();
+      |                                                ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:134:30: error: 'Quat' is not a member of 'JPH'
+  134 |                         JPH::Quat boxRotation;
+      |                              ^~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:136:167: error: 'boxRotation' was not declared in this scope; did you mean 'boxPosition'?
+  136 |                                 chunkPos, collisionShapeDef, voxelShapeDef.scaleType, ceilingScale, isSensorCollider, physicsSystem, boxShapeSettings, &boxPosition, &boxRotation);
+      |                                                                                                                                                                       ^~~~~~~~~~~
+      |                                                                                                                                                                       boxPosition
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:147:67: error: 'sZero' is not a member of 'JPH::Vec3'
+  147 |                 const JPH::Vec3 compoundBodyPosition = JPH::Vec3::sZero();
+      |                                                                   ^~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:148:28: error: 'Quat' in namespace 'JPH' does not name a type
+  148 |                 const JPH::Quat compoundBodyRotation = JPH::Quat::sIdentity();
+      |                            ^~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:150:22: error: 'BodyCreationSettings' is not a member of 'JPH'
+  150 |                 JPH::BodyCreationSettings compoundBodyCreationSettings(&compoundShapeSettings, compoundBodyPosition, compoundBodyRotation, JPH::EMotionType::Static, objectLayer);
+      |                      ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:155:25: error: 'compoundBodyCreationSettings' was not declared in this scope
+  155 |                         compoundBodyCreationSettings.mEnhancedInternalEdgeRemoval = true;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:159:25: error: 'compoundBodyCreationSettings' was not declared in this scope
+  159 |                         compoundBodyCreationSettings.mIsSensor = true;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:162:67: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  162 |                 JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                                   ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:163:60: error: 'class JPH::BodyInterface' has no member named 'CreateAndAddBody'
+  163 |                 JPH::BodyID compoundBodyID = bodyInterface.CreateAndAddBody(compoundBodyCreationSettings, JPH::EActivation::Activate);
+      |                                                            ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:163:77: error: 'compoundBodyCreationSettings' was not declared in this scope
+  163 |                 JPH::BodyID compoundBodyID = bodyInterface.CreateAndAddBody(compoundBodyCreationSettings, JPH::EActivation::Activate);
+      |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:163:112: error: 'JPH::EActivation' has not been declared
+  163 |                 JPH::BodyID compoundBodyID = bodyInterface.CreateAndAddBody(compoundBodyCreationSettings, JPH::EActivation::Activate);
+      |                                                                                                                ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp: In member function 'void CollisionChunkManager::updateDirtyVoxels(const ChunkInt2&, double, const VoxelChunk&, const VoxelBoxCombineChunk&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:244:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  244 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:255:39: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+  255 |                         bodyInterface.RemoveBody(collisionChunk.wallCompoundBodyID);
+      |                                       ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:256:39: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+  256 |                         bodyInterface.DestroyBody(collisionChunk.wallCompoundBodyID);
+      |                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:262:39: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+  262 |                         bodyInterface.RemoveBody(collisionChunk.sensorCompoundBodyID);
+      |                                       ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:263:39: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+  263 |                         bodyInterface.DestroyBody(collisionChunk.sensorCompoundBodyID);
+      |                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:278:39: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+  278 |                         bodyInterface.RemoveBody(collisionChunk.doorCompoundBodyID);
+      |                                       ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:279:39: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+  279 |                         bodyInterface.DestroyBody(collisionChunk.doorCompoundBodyID);
+      |                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp: In member function 'void CollisionChunkManager::update(double, Span<const Vector2i<int> >, Span<const Vector2i<int> >, Span<const Vector2i<int> >, double, const VoxelChunkManager&, const VoxelBoxCombineChunkManager&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:293:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  293 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp: In member function 'void CollisionChunkManager::clear(JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunkManager.cpp:324:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  324 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~

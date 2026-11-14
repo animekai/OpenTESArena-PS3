@@ -1,0 +1,7 @@
+In file included from ../juego-original/OpenTESArena/src/Collision/PhysicsBodyActivationListener.cpp:4:
+../juego-original/OpenTESArena/src/Collision/PhysicsBodyActivationListener.h:9:14: error: 'void PhysicsBodyActivationListener::OnBodyActivated(const JPH::BodyID&, uint64_t)' marked 'override', but does not override
+    9 |         void OnBodyActivated(const JPH::BodyID &bodyID, uint64_t bodyUserData) override;
+      |              ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsBodyActivationListener.h:10:14: error: 'void PhysicsBodyActivationListener::OnBodyDeactivated(const JPH::BodyID&, uint64_t)' marked 'override', but does not override
+   10 |         void OnBodyDeactivated(const JPH::BodyID &bodyID, uint64_t bodyUserData) override;
+      |              ^~~~~~~~~~~~~~~~~

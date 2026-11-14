@@ -1,0 +1,298 @@
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In function 'ALint {anonymous}::GetDefaultAudioResampler()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:39:24: error: 'alGetInteger' was not declared in this scope
+   39 |                 return alGetInteger(AL_DEFAULT_RESAMPLER_SOFT);
+      |                        ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In function 'ALint {anonymous}::GetAudioResamplingIndex(int)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:44:46: error: 'alGetInteger' was not declared in this scope
+   44 |                 const ALint resamplerCount = alGetInteger(AL_NUM_RESAMPLERS_SOFT);
+      |                                              ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'bool OpenALStream::fillBuffer(ALuint, Span<char>)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:199:17: error: 'alBufferData' was not declared in this scope
+  199 |                 alBufferData(bufid, mFormat, buffer.begin(), static_cast<ALsizei>(buffer.getCount()), mSampleRate);
+      |                 ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'ALint OpenALStream::fillBufferQueue(Span<char>)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:209:17: error: 'alGetSourcei' was not declared in this scope
+  209 |                 alGetSourcei(mSource, AL_BUFFERS_QUEUED, &queued);
+      |                 ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:216:25: error: 'alSourceQueueBuffers' was not declared in this scope
+  216 |                         alSourceQueueBuffers(mSource, 1, &bufid);
+      |                         ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void OpenALStream::backgroundProc()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:240:25: error: 'alGetSourcei' was not declared in this scope
+  240 |                         alGetSourcei(mSource, AL_SOURCE_STATE, &state);
+      |                         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:252:41: error: 'alSourceUnqueueBuffers' was not declared in this scope
+  252 |                                         alSourceUnqueueBuffers(mSource, 1, &bufid);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:267:33: error: 'alSourcePlay' was not declared in this scope
+  267 |                                 alSourcePlay(mSource);
+      |                                 ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:287:33: error: 'alSourceUnqueueBuffers' was not declared in this scope
+  287 |                                 alSourceUnqueueBuffers(mSource, 1, &bufid);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In destructor 'OpenALStream::~OpenALStream()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:321:25: error: 'alSourceRewind' was not declared in this scope
+  321 |                         alSourceRewind(mSource);
+      |                         ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:322:25: error: 'alSourcei' was not declared in this scope; did you mean 'mSource'?
+  322 |                         alSourcei(mSource, AL_BUFFER, 0);
+      |                         ^~~~~~~~~
+      |                         mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:326:17: error: 'alDeleteBuffers' was not declared in this scope
+  326 |                 alDeleteBuffers(static_cast<ALsizei>(mBuffers.size()), mBuffers.data());
+      |                 ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void OpenALStream::play()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:347:17: error: 'alSourceRewind' was not declared in this scope
+  347 |                 alSourceRewind(mSource);
+      |                 ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:348:17: error: 'alSourcei' was not declared in this scope; did you mean 'mSource'?
+  348 |                 alSourcei(mSource, AL_BUFFER, 0);
+      |                 ^~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:353:87: error: no matching function for call to 'std::thread::thread(std::_Mem_fn<void (OpenALStream::*)()>, OpenALStream*)'
+  353 |                 mThread = std::thread(std::mem_fn(&OpenALStream::backgroundProc), this);
+      |                                                                                       ^
+In file included from /usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/stop_token:37,
+                 from /usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/thread:42,
+                 from ../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:8:
+/usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/bits/std_thread.h:178:5: note: candidate: 'std::thread::thread(std::thread&&)'
+  178 |     thread(thread&& __t) noexcept
+      |     ^~~~~~
+/usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/bits/std_thread.h:178:5: note:   candidate expects 1 argument, 2 provided
+/usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/bits/std_thread.h:132:5: note: candidate: 'std::thread::thread()'
+  132 |     thread() noexcept = default;
+      |     ^~~~~~
+/usr/local/ps3dev/ppu/powerpc64-ps3-elf/include/c++/13.2.0/bits/std_thread.h:132:5: note:   candidate expects 0 arguments, 2 provided
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void OpenALStream::stop()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:364:17: error: 'alSourceRewind' was not declared in this scope
+  364 |                 alSourceRewind(mSource);
+      |                 ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:365:17: error: 'alSourcei' was not declared in this scope; did you mean 'mSource'?
+  365 |                 alSourcei(mSource, AL_BUFFER, 0);
+      |                 ^~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void OpenALStream::setVolume(float)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:372:17: error: 'alSourcef' was not declared in this scope; did you mean 'mSource'?
+  372 |                 alSourcef(mSource, AL_GAIN, volume);
+      |                 ^~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'bool OpenALStream::init(ALuint, float, bool)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:380:17: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  380 |                 alGetError();
+      |                 ^~~~~~~~~~
+      |                 SDL_GetError
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:382:17: error: 'alGenBuffers' was not declared in this scope
+  382 |                 alGenBuffers(static_cast<ALsizei>(mBuffers.size()), mBuffers.data());
+      |                 ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:390:17: error: 'alSource3f' was not declared in this scope; did you mean 'mSource'?
+  390 |                 alSource3f(source, AL_DIRECTION, 0.0f, 0.0f, 0.0f);
+      |                 ^~~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:393:17: error: 'alSourcef' was not declared in this scope; did you mean 'mSource'?
+  393 |                 alSourcef(source, AL_GAIN, volume);
+      |                 ^~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:397:17: error: 'alSourcei' was not declared in this scope; did you mean 'mSource'?
+  397 |                 alSourcei(source, AL_SOURCE_RELATIVE, AL_TRUE);
+      |                 ^~~~~~~~~
+      |                 mSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In destructor 'AudioManager::~AudioManager()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:445:31: error: 'alcGetCurrentContext' was not declared in this scope
+  445 |         ALCcontext *context = alcGetCurrentContext();
+      |                               ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:453:17: error: 'alDeleteSources' was not declared in this scope; did you mean 'updateSources'?
+  453 |                 alDeleteSources(1, &source);
+      |                 ^~~~~~~~~~~~~~~
+      |                 updateSources
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:461:17: error: 'alDeleteBuffers' was not declared in this scope
+  461 |                 alDeleteBuffers(1, &buffer);
+      |                 ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:466:29: error: 'alcGetContextsDevice' was not declared in this scope
+  466 |         ALCdevice *device = alcGetContextsDevice(context);
+      |                             ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:467:9: error: 'alcMakeContextCurrent' was not declared in this scope
+  467 |         alcMakeContextCurrent(nullptr);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:468:9: error: 'alcDestroyContext' was not declared in this scope
+  468 |         alcDestroyContext(context);
+      |         ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:469:9: error: 'alcCloseDevice' was not declared in this scope
+  469 |         alcCloseDevice(device);
+      |         ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::init(double, double, int, int, bool, const std::string&, const std::string&)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:482:29: error: 'alcOpenDevice' was not declared in this scope
+  482 |         ALCdevice *device = alcOpenDevice(nullptr);
+      |                             ^~~~~~~~~~~~~
+In file included from ../juego-original/components/utilities/KeyValuePool.h:7,
+                 from ../juego-original/OpenTESArena/src/Audio/AudioManager.h:15,
+                 from ../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:16:
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:485:82: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  485 |                 DebugLogWarning("alcOpenDevice() error 0x" + String::toHexString(alGetError()) + ".");
+      |                                                                                  ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:102:72: note: in definition of macro 'DebugLogWarning'
+  102 | #define DebugLogWarning(message) Debug::logWarning(__FILE__, __LINE__, message)
+      |                                                                        ^~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:489:31: error: 'alcCreateContext' was not declared in this scope
+  489 |         ALCcontext *context = alcCreateContext(device, nullptr);
+      |                               ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:492:85: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  492 |                 DebugLogWarning("alcCreateContext() error 0x" + String::toHexString(alGetError()) + ".");
+      |                                                                                     ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:102:72: note: in definition of macro 'DebugLogWarning'
+  102 | #define DebugLogWarning(message) Debug::logWarning(__FILE__, __LINE__, message)
+      |                                                                        ^~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:496:36: error: 'alcMakeContextCurrent' was not declared in this scope
+  496 |         const ALCboolean success = alcMakeContextCurrent(context);
+      |                                    ^~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:499:90: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  499 |                 DebugLogWarning("alcMakeContextCurrent() error 0x" + String::toHexString(alGetError()) + ".");
+      |                                                                                          ^~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:102:72: note: in definition of macro 'DebugLogWarning'
+  102 | #define DebugLogWarning(message) Debug::logWarning(__FILE__, __LINE__, message)
+      |                                                                        ^~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:503:34: error: 'alIsExtensionPresent' was not declared in this scope
+  503 |         mHasResamplerExtension = alIsExtensionPresent("AL_SOFT_source_resampler") != AL_FALSE;
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:511:17: error: 'alGenSources' was not declared in this scope; did you mean 'mFreeSources'?
+  511 |                 alGenSources(1, &source);
+      |                 ^~~~~~~~~~~~
+      |                 mFreeSources
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:513:39: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  513 |                 const ALenum status = alGetError();
+      |                                       ^~~~~~~~~~
+      |                                       SDL_GetError
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:519:17: error: 'alSource3f' was not declared in this scope
+  519 |                 alSource3f(source, AL_POSITION, 0.0f, 0.0f, 0.0f);
+      |                 ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:522:17: error: 'alSourcef' was not declared in this scope; did you mean 'source'?
+  522 |                 alSourcef(source, AL_GAIN, mSfxVolume);
+      |                 ^~~~~~~~~
+      |                 source
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:524:17: error: 'alSourcei' was not declared in this scope; did you mean 'source'?
+  524 |                 alSourcei(source, AL_SOURCE_RELATIVE, AL_FALSE);
+      |                 ^~~~~~~~~
+      |                 source
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In lambda function:
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:614:25: error: 'alGetError' was not declared in this scope; did you mean 'SDL_GetError'?
+  614 |                         alGetError();
+      |                         ^~~~~~~~~~
+      |                         SDL_GetError
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:617:25: error: 'alGenBuffers' was not declared in this scope
+  617 |                         alGenBuffers(1, &bufferID);
+      |                         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:649:25: error: 'alBufferData' was not declared in this scope
+  649 |                         alBufferData(bufferID, format, static_cast<const ALvoid*>(pcmSamples.begin()), static_cast<ALsizei>(pcmSamples.getCount()), static_cast<ALsizei>(sampleRate));
+      |                         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'int AudioManager::getTotalPlayingSoundCount() const':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:755:21: error: 'alIsSource' was not declared in this scope
+  755 |                 if (alIsSource(soundInst.source) != AL_TRUE)
+      |                     ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:761:17: error: 'alGetSourcei' was not declared in this scope; did you mean 'resetSource'?
+  761 |                 alGetSourcei(soundInst.source, AL_SOURCE_STATE, &sourceState);
+      |                 ^~~~~~~~~~~~
+      |                 resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::setListenerPosition(const Double3&)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:783:9: error: 'alListener3f' was not declared in this scope
+  783 |         alListener3f(AL_POSITION, posX, posY, posZ);
+      |         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::setListenerOrientation(const Double3&, const Double3&)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:801:9: error: 'alListenerfv' was not declared in this scope
+  801 |         alListenerfv(AL_ORIENTATION, orientation);
+      |         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::resetSource(ALuint)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:806:9: error: 'alSourceRewind' was not declared in this scope
+  806 |         alSourceRewind(source);
+      |         ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:807:9: error: 'alSourcei' was not declared in this scope; did you mean 'source'?
+  807 |         alSourcei(source, AL_BUFFER, 0);
+      |         ^~~~~~~~~
+      |         source
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::stopSounds()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:894:21: error: 'alIsSource' was not declared in this scope
+  894 |                 if (alIsSource(soundInst.source) == AL_TRUE)
+      |                     ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::setSoundVolume(double)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:919:17: error: 'alSourcef' was not declared in this scope; did you mean 'source'?
+  919 |                 alSourcef(source, AL_GAIN, mSfxVolume);
+      |                 ^~~~~~~~~
+      |                 source
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:924:21: error: 'alIsSource' was not declared in this scope
+  924 |                 if (alIsSource(soundInst.source) == AL_TRUE)
+      |                     ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:926:25: error: 'alSourcef' was not declared in this scope
+  926 |                         alSourcef(soundInst.source, AL_GAIN, mSfxVolume);
+      |                         ^~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::setResamplingOption(int)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:938:17: error: 'alSourcei' was not declared in this scope; did you mean 'source'?
+  938 |                 alSourcei(source, AL_SOURCE_RESAMPLER_SOFT, mResampler);
+      |                 ^~~~~~~~~
+      |                 source
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:943:21: error: 'alIsSource' was not declared in this scope
+  943 |                 if (alIsSource(soundInst.source) == AL_TRUE)
+      |                     ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:945:25: error: 'alSourcei' was not declared in this scope
+  945 |                         alSourcei(soundInst.source, AL_SOURCE_RESAMPLER_SOFT, mResampler);
+      |                         ^~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::updateSources()':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:963:21: error: 'alIsSource' was not declared in this scope
+  963 |                 if (alIsSource(soundInst.source) != AL_TRUE)
+      |                     ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:969:17: error: 'alGetSourcei' was not declared in this scope; did you mean 'resetSource'?
+  969 |                 alGetSourcei(soundInst.source, AL_SOURCE_STATE, &sourceState);
+      |                 ^~~~~~~~~~~~
+      |                 resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::freeSound(SoundInstanceID)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1035:13: error: 'alIsSource' was not declared in this scope
+ 1035 |         if (alIsSource(inst.source) == AL_TRUE)
+      |             ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'double AudioManager::getSoundTotalSeconds(const std::string&) const':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1047:13: error: 'alIsExtensionPresent' was not declared in this scope
+ 1047 |         if (alIsExtensionPresent("AL_SOFT_source_length") == AL_FALSE)
+      |             ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1063:9: error: 'alGetSourcef' was not declared in this scope; did you mean 'resetSource'?
+ 1063 |         alGetSourcef(soundSource, AL_SEC_LENGTH_SOFT, &seconds);
+      |         ^~~~~~~~~~~~
+      |         resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'double AudioManager::getSoundTotalSeconds(SoundInstanceID) const':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1072:9: error: 'alGetSourcef' was not declared in this scope; did you mean 'resetSource'?
+ 1072 |         alGetSourcef(soundInst.source, AL_SEC_LENGTH_SOFT, &seconds);
+      |         ^~~~~~~~~~~~
+      |         resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'double AudioManager::getSoundCurrentSeconds(SoundInstanceID) const':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1081:9: error: 'alGetSourcef' was not declared in this scope; did you mean 'resetSource'?
+ 1081 |         alGetSourcef(soundInst.source, AL_SEC_OFFSET, &seconds);
+      |         ^~~~~~~~~~~~
+      |         resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'bool AudioManager::isSoundPlaying(SoundInstanceID) const':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1090:9: error: 'alGetSourcei' was not declared in this scope; did you mean 'resetSource'?
+ 1090 |         alGetSourcei(soundInst.source, AL_SOURCE_STATE, &state);
+      |         ^~~~~~~~~~~~
+      |         resetSource
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::setSoundPosition(SoundInstanceID, const Double3&)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1100:9: error: 'alSource3f' was not declared in this scope
+ 1100 |         alSource3f(soundInst.source, AL_POSITION, posX, posY, posZ);
+      |         ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::playSound(SoundInstanceID)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1108:13: error: 'alIsSource' was not declared in this scope
+ 1108 |         if (alIsSource(soundInst.source) != AL_TRUE)
+      |             ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1134:17: error: 'alSourcei' was not declared in this scope
+ 1134 |                 alSourcei(soundInst.source, AL_BUFFER, samplesBuffer);
+      |                 ^~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1138:17: error: 'alSource3f' was not declared in this scope
+ 1138 |                 alSource3f(soundInst.source, AL_POSITION, 0.0f, 0.0f, 0.0f);
+      |                 ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1147:17: error: 'alSourceRewind' was not declared in this scope
+ 1147 |                 alSourceRewind(soundInst.source);
+      |                 ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1150:9: error: 'alSourcePlay' was not declared in this scope
+ 1150 |         alSourcePlay(soundInst.source);
+      |         ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::pauseSound(SoundInstanceID)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1156:9: error: 'alSourcePause' was not declared in this scope
+ 1156 |         alSourcePause(soundInst.source);
+      |         ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp: In member function 'void AudioManager::stopSound(SoundInstanceID)':
+../juego-original/OpenTESArena/src/Audio/AudioManager.cpp:1162:9: error: 'alSourceStop' was not declared in this scope
+ 1162 |         alSourceStop(soundInst.source);
+      |         ^~~~~~~~~~~~

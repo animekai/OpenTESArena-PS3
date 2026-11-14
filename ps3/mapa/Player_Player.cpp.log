@@ -1,0 +1,233 @@
+In file included from ../juego-original/OpenTESArena/src/Player/Player.cpp:17:
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:20:59: error: too many initializers for 'JPH::BroadPhaseLayer'
+   20 |         static constexpr JPH::BroadPhaseLayer NON_MOVING(0);
+      |                                                           ^
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:21:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   21 |         static constexpr JPH::BroadPhaseLayer MOVING(1);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:22:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   22 |         static constexpr JPH::BroadPhaseLayer SENSOR(2);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:23:65: error: too many initializers for 'JPH::BroadPhaseLayer'
+   23 |         static constexpr JPH::BroadPhaseLayer DEBUG_GHOST_MODE(3);
+      |                                                                 ^
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:24:83: error: 'const class JPH::BroadPhaseLayer' has no member named 'GetValue'
+   24 |         static const uint32_t NUM_LAYERS = static_cast<uint32_t>(DEBUG_GHOST_MODE.GetValue()) + 1;
+      |                                                                                   ^~~~~~~~
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:30:14: error: 'bool PhysicsObjectLayerPairFilter::ShouldCollide(JPH::ObjectLayer, JPH::ObjectLayer) const' marked 'override', but does not override
+   30 |         bool ShouldCollide(JPH::ObjectLayer object1, JPH::ObjectLayer object2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:40:18: error: 'uint32_t PhysicsBroadPhaseLayerInterface::GetNumBroadPhaseLayers() const' marked 'override', but does not override
+   40 |         uint32_t GetNumBroadPhaseLayers() const override;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:41:30: error: 'JPH::BroadPhaseLayer PhysicsBroadPhaseLayerInterface::GetBroadPhaseLayer(JPH::ObjectLayer) const' marked 'override', but does not override
+   41 |         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer layer) const override;
+      |                              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/../Collision/PhysicsLayer.h:51:14: error: 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const' marked 'override', but does not override
+   51 |         bool ShouldCollide(JPH::ObjectLayer layer1, JPH::BroadPhaseLayer layer2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In function 'bool {anonymous}::TryCreatePhysicsCharacters(JPH::PhysicsSystem&, bool, JPH::Character**, JPH::CharacterVirtual**, JPH::CharacterVsCharacterCollisionSimple*)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:49:78: error: 'class JPH::Character' has no member named 'GetBodyID'
+   49 |                         const JPH::BodyID &existingBodyID = (*outCharacter)->GetBodyID();
+      |                                                                              ^~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:52:83: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+   52 |                                 JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                                                   ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:53:47: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+   53 |                                 bodyInterface.RemoveBody(existingBodyID);
+      |                                               ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:54:47: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+   54 |                                 bodyInterface.DestroyBody(existingBodyID);
+      |                                               ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:65:22: error: 'CapsuleShapeSettings' is not a member of 'JPH'
+   65 |                 JPH::CapsuleShapeSettings capsuleShapeSettings(cylinderHalfHeight, capsuleRadius);
+      |                      ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:66:17: error: 'capsuleShapeSettings' was not declared in this scope
+   66 |                 capsuleShapeSettings.SetEmbedded(); // Marked embedded to prevent it from being freed when its ref count reaches 0.
+      |                 ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:69:22: error: 'JPH::ShapeSettings' has not been declared
+   69 |                 JPH::ShapeSettings::ShapeResult capsuleShapeResult = capsuleShapeSettings.Create();
+      |                      ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:70:21: error: 'capsuleShapeResult' was not declared in this scope
+   70 |                 if (capsuleShapeResult.HasError())
+      |                     ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:78:28: error: 'Plane' in namespace 'JPH' does not name a type
+   78 |                 const JPH::Plane supportingVolume(JPH::Vec3::sAxisY(), -1.0e10f); // Half space of the character that accepts collisions, we want 100% of them
+      |                            ^~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:83:22: error: 'CharacterSettings' is not a member of 'JPH'; did you mean 'ContactSettings'?
+   83 |                 JPH::CharacterSettings characterSettings;
+      |                      ^~~~~~~~~~~~~~~~~
+      |                      ContactSettings
+../juego-original/OpenTESArena/src/Player/Player.cpp:84:17: error: 'characterSettings' was not declared in this scope
+   84 |                 characterSettings.SetEmbedded();
+      |                 ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:88:44: error: 'capsuleShapeResult' was not declared in this scope
+   88 |                 characterSettings.mShape = capsuleShapeResult.Get();
+      |                                            ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:91:55: error: 'supportingVolume' was not declared in this scope
+   91 |                 characterSettings.mSupportingVolume = supportingVolume;
+      |                                                       ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:93:22: error: 'CharacterVirtualSettings' is not a member of 'JPH'; did you mean 'CharacterVirtual'?
+   93 |                 JPH::CharacterVirtualSettings characterVirtualSettings;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                      CharacterVirtual
+../juego-original/OpenTESArena/src/Player/Player.cpp:94:17: error: 'characterVirtualSettings' was not declared in this scope
+   94 |                 characterVirtualSettings.SetEmbedded();
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:99:63: error: 'JPH::EBackFaceMode' has not been declared
+   99 |                 characterVirtualSettings.mBackFaceMode = JPH::EBackFaceMode::CollideWithBackFaces;
+      |                                                               ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:110:77: error: 'JPH::Vec3Arg' has not been declared
+  110 |                 *outCharacter = new JPH::Character(&characterSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterUserData, &physicsSystem);
+      |                                                                             ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:110:100: error: 'JPH::QuatArg' has not been declared
+  110 |                 *outCharacter = new JPH::Character(&characterSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterUserData, &physicsSystem);
+      |                                                                                                    ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:110:155: error: too many initializers for 'JPH::Character'
+  110 |                 *outCharacter = new JPH::Character(&characterSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterUserData, &physicsSystem);
+      |                                                                                                                                                           ^
+../juego-original/OpenTESArena/src/Player/Player.cpp:111:34: error: 'class JPH::Character' has no member named 'AddToPhysicsSystem'
+  111 |                 (*outCharacter)->AddToPhysicsSystem(JPH::EActivation::Activate);
+      |                                  ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:111:58: error: 'JPH::EActivation' has not been declared
+  111 |                 (*outCharacter)->AddToPhysicsSystem(JPH::EActivation::Activate);
+      |                                                          ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:113:28: error: 'BodyLockInterface' in namespace 'JPH' does not name a type; did you mean 'BodyInterface'?
+  113 |                 const JPH::BodyLockInterface &bodyLockInterface = physicsSystem.GetBodyLockInterface();
+      |                            ^~~~~~~~~~~~~~~~~
+      |                            BodyInterface
+../juego-original/OpenTESArena/src/Player/Player.cpp:114:28: error: 'BodyLockWrite' in namespace 'JPH' does not name a type
+  114 |                 const JPH::BodyLockWrite characterBodyLock(bodyLockInterface, (*outCharacter)->GetBodyID());
+      |                            ^~~~~~~~~~~~~
+In file included from ../juego-original/components/utilities/Buffer.h:6,
+                 from ../juego-original/components/utilities/Span.h:7,
+                 from ../juego-original/OpenTESArena/src/Player/../Stats/../Assets/ArenaTypes.h:9,
+                 from ../juego-original/OpenTESArena/src/Player/../Stats/CharacterClassDefinition.h:5,
+                 from ../juego-original/OpenTESArena/src/Player/../Stats/CharacterClassLibrary.h:7,
+                 from ../juego-original/OpenTESArena/src/Player/ArenaPlayerUtils.h:3,
+                 from ../juego-original/OpenTESArena/src/Player/Player.h:8,
+                 from ../juego-original/OpenTESArena/src/Player/Player.cpp:9:
+../juego-original/OpenTESArena/src/Player/Player.cpp:115:29: error: 'characterBodyLock' was not declared in this scope
+  115 |                 DebugAssert(characterBodyLock.Succeeded());
+      |                             ^~~~~~~~~~~~~~~~~
+../juego-original/components/utilities/../debug/Debug.h:125:20: note: in definition of macro 'DebugAssert'
+  125 |         do { if (!(condition)) DebugCrashFormat("Assertion failed: %s", #condition); } while (false)
+      |                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:116:44: error: 'characterBodyLock' was not declared in this scope; did you mean 'characterBody'?
+  116 |                 JPH::Body &characterBody = characterBodyLock.GetBody();
+      |                                            ^~~~~~~~~~~~~~~~~
+      |                                            characterBody
+../juego-original/OpenTESArena/src/Player/Player.cpp:117:31: error: 'class JPH::Body' has no member named 'SetAllowSleeping'
+  117 |                 characterBody.SetAllowSleeping(false); // Don't refire contact added when waking up inside sensor colliders
+      |                               ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:120:98: error: 'JPH::Vec3Arg' has not been declared
+  120 |                 *outCharacterVirtual = new JPH::CharacterVirtual(&characterVirtualSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterVirtualUserData, &physicsSystem);
+      |                                                                                                  ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:120:121: error: 'JPH::QuatArg' has not been declared
+  120 |                 *outCharacterVirtual = new JPH::CharacterVirtual(&characterVirtualSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterVirtualUserData, &physicsSystem);
+      |                                                                                                                         ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:120:183: error: too many initializers for 'JPH::CharacterVirtual'
+  120 |                 *outCharacterVirtual = new JPH::CharacterVirtual(&characterVirtualSettings, JPH::Vec3Arg::sZero(), JPH::QuatArg::sIdentity(), characterVirtualUserData, &physicsSystem);
+      |                                                                                                                                                                                       ^
+../juego-original/OpenTESArena/src/Player/Player.cpp:121:41: error: 'class JPH::CharacterVirtual' has no member named 'SetCharacterVsCharacterCollision'
+  121 |                 (*outCharacterVirtual)->SetCharacterVsCharacterCollision(outCharVsCharCollision);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:122:41: error: 'class JPH::CharacterVsCharacterCollisionSimple' has no member named 'Add'
+  122 |                 outCharVsCharCollision->Add(*outCharacterVirtual);
+      |                                         ^~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:123:41: error: 'class JPH::CharacterVirtual' has no member named 'SetListener'
+  123 |                 (*outCharacterVirtual)->SetListener(nullptr); // Doesn't seem necessary, Character contact listener is working
+      |                                         ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::freePhysicsBody(JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:338:41: error: 'class JPH::Character' has no member named 'Release'
+  338 |                 this->physicsCharacter->Release();
+      |                                         ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:344:48: error: 'class JPH::CharacterVirtual' has no member named 'Release'
+  344 |                 this->physicsCharacterVirtual->Release();
+      |                                                ^~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'WorldDouble3 Player::getPhysicsPosition() const':
+../juego-original/OpenTESArena/src/Player/Player.cpp:571:68: error: 'class JPH::Character' has no member named 'GetPosition'
+  571 |         const JPH::RVec3 physicsPosition = this->physicsCharacter->GetPosition();
+      |                                                                    ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'Double3 Player::getPhysicsVelocity() const':
+../juego-original/OpenTESArena/src/Player/Player.cpp:585:68: error: 'class JPH::Character' has no member named 'GetLinearVelocity'
+  585 |         const JPH::RVec3 physicsVelocity = this->physicsCharacter->GetLinearVelocity();
+      |                                                                    ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::setPhysicsPosition(const WorldDouble3&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:599:33: error: 'class JPH::Character' has no member named 'SetPosition'
+  599 |         this->physicsCharacter->SetPosition(physicsPosition);
+      |                                 ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:600:40: error: 'class JPH::CharacterVirtual' has no member named 'SetPosition'
+  600 |         this->physicsCharacterVirtual->SetPosition(physicsPosition);
+      |                                        ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::setPhysicsPositionRelativeToFeet(const WorldDouble3&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:606:20: error: 'Shape' in namespace 'JPH' does not name a type
+  606 |         const JPH::Shape *colliderShape = this->physicsCharacter->GetShape();
+      |                    ^~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:607:20: error: 'AABox' in namespace 'JPH' does not name a type
+  607 |         const JPH::AABox colliderBBox = colliderShape->GetLocalBounds();
+      |                    ^~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:608:38: error: 'colliderBBox' was not declared in this scope
+  608 |         const float colliderHeight = colliderBBox.GetSize().GetY();
+      |                                      ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::setPhysicsVelocity(const Double3&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:623:33: error: 'class JPH::Character' has no member named 'SetLinearVelocity'
+  623 |         this->physicsCharacter->SetLinearVelocity(physicsVelocity);
+      |                                 ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:624:40: error: 'class JPH::CharacterVirtual' has no member named 'SetLinearVelocity'
+  624 |         this->physicsCharacterVirtual->SetLinearVelocity(physicsVelocity);
+      |                                        ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'bool Player::isMoving() const':
+../juego-original/OpenTESArena/src/Player/Player.cpp:703:68: error: 'class JPH::Character' has no member named 'GetLinearVelocity'
+  703 |         const JPH::RVec3 physicsVelocity = this->physicsCharacter->GetLinearVelocity();
+      |                                                                    ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:704:32: error: 'const JPH::RVec3' {aka 'const struct JPH::Vec3'} has no member named 'LengthSq'
+  704 |         return physicsVelocity.LengthSq() >= ConstantsF::Epsilon;
+      |                                ^~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::setGhostModeActive(bool, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:784:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  784 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:785:23: error: 'class JPH::BodyInterface' has no member named 'SetObjectLayer'
+  785 |         bodyInterface.SetObjectLayer(this->physicsCharacter->GetBodyID(), objectLayer);
+      |                       ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:785:62: error: 'class JPH::Character' has no member named 'GetBodyID'
+  785 |         bodyInterface.SetObjectLayer(this->physicsCharacter->GetBodyID(), objectLayer);
+      |                                                              ^~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::updateGroundState(double, Game&, const JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:858:37: error: 'class JPH::Character' has no member named 'IsSupported'
+  858 |         if (this->physicsCharacter->IsSupported())
+      |                                     ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:860:72: error: 'class JPH::Character' has no member named 'GetGroundNormal'
+  860 |                 const JPH::Vec3 groundNormal = this->physicsCharacter->GetGroundNormal();
+      |                                                                        ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:861:55: error: 'sAxisY' is not a member of 'JPH::Vec3'
+  861 |                 const JPH::Vec3 upVector = JPH::Vec3::sAxisY();
+      |                                                       ^~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:862:58: error: 'const struct JPH::Vec3' has no member named 'Dot'
+  862 |                 const bool isOnFlatGround = groundNormal.Dot(upVector) >= 0.95f;
+      |                                                          ^~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:865:82: error: 'class JPH::Character' has no member named 'GetGroundBodyID'
+  865 |                         const JPH::BodyID groundBodyID = this->physicsCharacter->GetGroundBodyID();
+      |                                                                                  ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:868:44: error: 'BodyLockInterface' in namespace 'JPH' does not name a type; did you mean 'BodyInterface'?
+  868 |                                 const JPH::BodyLockInterface &bodyInterface = physicsSystem.GetBodyLockInterface();
+      |                                            ^~~~~~~~~~~~~~~~~
+      |                                            BodyInterface
+../juego-original/OpenTESArena/src/Player/Player.cpp:869:44: error: 'BodyLockRead' in namespace 'JPH' does not name a type
+  869 |                                 const JPH::BodyLockRead groundBodyLock(bodyInterface, groundBodyID);
+      |                                            ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:870:37: error: 'groundBodyLock' was not declared in this scope; did you mean 'groundBodyID'?
+  870 |                                 if (groundBodyLock.Succeeded())
+      |                                     ^~~~~~~~~~~~~~
+      |                                     groundBodyID
+../juego-original/OpenTESArena/src/Player/Player.cpp:873:79: error: 'const class JPH::Body' has no member named 'IsSensor'
+  873 |                                         newGroundState.onGround = !groundBody.IsSensor();
+      |                                                                               ^~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp:895:68: error: 'class JPH::Character' has no member named 'GetLinearVelocity'
+  895 |         const JPH::RVec3 physicsVelocity = this->physicsCharacter->GetLinearVelocity();
+      |                                                                    ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Player/Player.cpp: In member function 'void Player::postPhysicsStep(double, Game&)':
+../juego-original/OpenTESArena/src/Player/Player.cpp:981:33: error: 'class JPH::Character' has no member named 'PostSimulation'
+  981 |         this->physicsCharacter->PostSimulation(maxSeparationDistance);
+      |                                 ^~~~~~~~~~~~~~

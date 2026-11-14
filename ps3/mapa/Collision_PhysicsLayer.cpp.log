@@ -1,0 +1,69 @@
+In file included from ../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:1:
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:20:59: error: too many initializers for 'JPH::BroadPhaseLayer'
+   20 |         static constexpr JPH::BroadPhaseLayer NON_MOVING(0);
+      |                                                           ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:21:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   21 |         static constexpr JPH::BroadPhaseLayer MOVING(1);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:22:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   22 |         static constexpr JPH::BroadPhaseLayer SENSOR(2);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:23:65: error: too many initializers for 'JPH::BroadPhaseLayer'
+   23 |         static constexpr JPH::BroadPhaseLayer DEBUG_GHOST_MODE(3);
+      |                                                                 ^
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:24:83: error: 'const class JPH::BroadPhaseLayer' has no member named 'GetValue'
+   24 |         static const uint32_t NUM_LAYERS = static_cast<uint32_t>(DEBUG_GHOST_MODE.GetValue()) + 1;
+      |                                                                                   ^~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:30:14: error: 'bool PhysicsObjectLayerPairFilter::ShouldCollide(JPH::ObjectLayer, JPH::ObjectLayer) const' marked 'override', but does not override
+   30 |         bool ShouldCollide(JPH::ObjectLayer object1, JPH::ObjectLayer object2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:40:18: error: 'uint32_t PhysicsBroadPhaseLayerInterface::GetNumBroadPhaseLayers() const' marked 'override', but does not override
+   40 |         uint32_t GetNumBroadPhaseLayers() const override;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:41:30: error: 'JPH::BroadPhaseLayer PhysicsBroadPhaseLayerInterface::GetBroadPhaseLayer(JPH::ObjectLayer) const' marked 'override', but does not override
+   41 |         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer layer) const override;
+      |                              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.h:51:14: error: 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const' marked 'override', but does not override
+   51 |         bool ShouldCollide(JPH::ObjectLayer layer1, JPH::BroadPhaseLayer layer2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp: In member function 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const':
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:68:31: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   68 |                 return layer2 == PhysicsBroadPhaseLayers::MOVING;
+      |                        ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        |                                  |
+      |                        JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:70:32: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   70 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                         ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         |                                  |
+      |                         JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:70:83: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   70 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                                                                            ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                            |                                  |
+      |                                                                            JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:70:130: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   70 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                                                                                                                           ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                           |                                  |
+      |                                                                                                                           JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:72:32: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   72 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                         ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         |                                  |
+      |                         JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:72:83: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   72 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                                                                            ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                            |                                  |
+      |                                                                            JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:72:130: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   72 |                 return (layer2 == PhysicsBroadPhaseLayers::NON_MOVING) || (layer2 == PhysicsBroadPhaseLayers::MOVING) || (layer2 == PhysicsBroadPhaseLayers::SENSOR);
+      |                                                                                                                           ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                           |                                  |
+      |                                                                                                                           JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer
+../juego-original/OpenTESArena/src/Collision/PhysicsLayer.cpp:74:31: error: no match for 'operator==' (operand types are 'JPH::BroadPhaseLayer' and 'const JPH::BroadPhaseLayer')
+   74 |                 return layer2 == PhysicsBroadPhaseLayers::SENSOR;
+      |                        ~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        |                                  |
+      |                        JPH::BroadPhaseLayer               const JPH::BroadPhaseLayer

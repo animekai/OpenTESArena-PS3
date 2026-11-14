@@ -1,0 +1,19 @@
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp: In member function 'void CollisionChunk::freePhysicsCompoundBodies(JPH::BodyInterface&)':
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:32:31: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+   32 |                 bodyInterface.RemoveBody(this->wallCompoundBodyID);
+      |                               ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:33:31: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+   33 |                 bodyInterface.DestroyBody(this->wallCompoundBodyID);
+      |                               ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:39:31: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+   39 |                 bodyInterface.RemoveBody(this->doorCompoundBodyID);
+      |                               ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:40:31: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+   40 |                 bodyInterface.DestroyBody(this->doorCompoundBodyID);
+      |                               ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:46:31: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+   46 |                 bodyInterface.RemoveBody(this->sensorCompoundBodyID);
+      |                               ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/CollisionChunk.cpp:47:31: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+   47 |                 bodyInterface.DestroyBody(this->sensorCompoundBodyID);
+      |                               ^~~~~~~~~~~

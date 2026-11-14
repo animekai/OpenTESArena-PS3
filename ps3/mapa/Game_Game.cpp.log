@@ -1,0 +1,76 @@
+In file included from ../juego-original/OpenTESArena/src/Game/Game.cpp:26:
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsBodyActivationListener.h:9:14: error: 'void PhysicsBodyActivationListener::OnBodyActivated(const JPH::BodyID&, uint64_t)' marked 'override', but does not override
+    9 |         void OnBodyActivated(const JPH::BodyID &bodyID, uint64_t bodyUserData) override;
+      |              ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsBodyActivationListener.h:10:14: error: 'void PhysicsBodyActivationListener::OnBodyDeactivated(const JPH::BodyID&, uint64_t)' marked 'override', but does not override
+   10 |         void OnBodyDeactivated(const JPH::BodyID &bodyID, uint64_t bodyUserData) override;
+      |              ^~~~~~~~~~~~~~~~~
+In file included from ../juego-original/OpenTESArena/src/Game/Game.cpp:27:
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsContactListener.h:15:29: error: 'JPH::ValidateResult PhysicsContactListener::OnContactValidate(const JPH::Body&, const JPH::Body&, JPH::RVec3Arg, const JPH::CollideShapeResult&)' marked 'override', but does not override
+   15 |         JPH::ValidateResult OnContactValidate(const JPH::Body &body1, const JPH::Body &body2, JPH::RVec3Arg baseOffset, const JPH::CollideShapeResult &collisionResult) override;
+      |                             ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsContactListener.h:16:14: error: 'void PhysicsContactListener::OnContactAdded(const JPH::Body&, const JPH::Body&, const JPH::ContactManifold&, JPH::ContactSettings&)' marked 'override', but does not override
+   16 |         void OnContactAdded(const JPH::Body &body1, const JPH::Body &body2, const JPH::ContactManifold &manifold, JPH::ContactSettings &settings) override;
+      |              ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsContactListener.h:17:14: error: 'void PhysicsContactListener::OnContactPersisted(const JPH::Body&, const JPH::Body&, const JPH::ContactManifold&, JPH::ContactSettings&)' marked 'override', but does not override
+   17 |         void OnContactPersisted(const JPH::Body &body1, const JPH::Body &body2, const JPH::ContactManifold &manifold, JPH::ContactSettings &settings) override;
+      |              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsContactListener.h:18:14: error: 'void PhysicsContactListener::OnContactRemoved(const JPH::SubShapeIDPair&)' marked 'override', but does not override
+   18 |         void OnContactRemoved(const JPH::SubShapeIDPair &subShapePair) override;
+      |              ^~~~~~~~~~~~~~~~
+In file included from ../juego-original/OpenTESArena/src/Game/Game.cpp:28:
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:20:59: error: too many initializers for 'JPH::BroadPhaseLayer'
+   20 |         static constexpr JPH::BroadPhaseLayer NON_MOVING(0);
+      |                                                           ^
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:21:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   21 |         static constexpr JPH::BroadPhaseLayer MOVING(1);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:22:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   22 |         static constexpr JPH::BroadPhaseLayer SENSOR(2);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:23:65: error: too many initializers for 'JPH::BroadPhaseLayer'
+   23 |         static constexpr JPH::BroadPhaseLayer DEBUG_GHOST_MODE(3);
+      |                                                                 ^
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:24:83: error: 'const class JPH::BroadPhaseLayer' has no member named 'GetValue'
+   24 |         static const uint32_t NUM_LAYERS = static_cast<uint32_t>(DEBUG_GHOST_MODE.GetValue()) + 1;
+      |                                                                                   ^~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:30:14: error: 'bool PhysicsObjectLayerPairFilter::ShouldCollide(JPH::ObjectLayer, JPH::ObjectLayer) const' marked 'override', but does not override
+   30 |         bool ShouldCollide(JPH::ObjectLayer object1, JPH::ObjectLayer object2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:40:18: error: 'uint32_t PhysicsBroadPhaseLayerInterface::GetNumBroadPhaseLayers() const' marked 'override', but does not override
+   40 |         uint32_t GetNumBroadPhaseLayers() const override;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:41:30: error: 'JPH::BroadPhaseLayer PhysicsBroadPhaseLayerInterface::GetBroadPhaseLayer(JPH::ObjectLayer) const' marked 'override', but does not override
+   41 |         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer layer) const override;
+      |                              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/../Collision/PhysicsLayer.h:51:14: error: 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const' marked 'override', but does not override
+   51 |         bool ShouldCollide(JPH::ObjectLayer layer1, JPH::BroadPhaseLayer layer2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp: In member function 'void {anonymous}::FrameTimer::startFrame(int)':
+../juego-original/OpenTESArena/src/Game/Game.cpp:132:55: error: 'fmin' is not a member of 'std'; did you mean 'min'?
+  132 |                         this->clampedDeltaTime = std::fmin(previousFrameDuration.count(), this->maximumFrameDuration.count()) / timeUnitsReal;
+      |                                                       ^~~~
+      |                                                       min
+../juego-original/OpenTESArena/src/Game/Game.cpp: In member function 'void Game::loop()':
+../juego-original/OpenTESArena/src/Game/Game.cpp:820:80: error: too many initializers for 'JPH::TempAllocatorImpl'
+  820 |         JPH::TempAllocatorImpl physicsAllocator(Physics::TempAllocatorByteCount);
+      |                                                                                ^
+../juego-original/OpenTESArena/src/Game/Game.cpp:830:29: error: 'class JPH::PhysicsSystem' has no member named 'Init'
+  830 |         this->physicsSystem.Init(maxPhysicsBodyCount, Physics::BodyMutexCount, Physics::MaxBodyPairs, Physics::MaxContactConstraints, physicsBroadPhaseLayerInterface, physicsObjectVsBroadPhaseLayerFilter, physicsObjectLayerPairFilter);
+      |                             ^~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp:834:29: error: 'class JPH::PhysicsSystem' has no member named 'SetBodyActivationListener'
+  834 |         this->physicsSystem.SetBodyActivationListener(&physicsBodyActivationListener);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp:835:29: error: 'class JPH::PhysicsSystem' has no member named 'SetContactListener'
+  835 |         this->physicsSystem.SetContactListener(&physicsContactListener);
+      |                             ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp:837:14: error: 'JobSystemThreadPool' is not a member of 'JPH'
+  837 |         JPH::JobSystemThreadPool physicsJobThreadPool(JPH::cMaxPhysicsJobs, JPH::cMaxPhysicsBarriers, physicsThreadCount); // @todo: implement own derived JobSystem class
+      |              ^~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp:953:53: error: 'class JPH::PhysicsSystem' has no member named 'Update'
+  953 |                                 this->physicsSystem.Update(static_cast<float>(clampedDeltaTime), frameTimer.physicsSteps, &physicsAllocator, &physicsJobThreadPool);
+      |                                                     ^~~~~~
+../juego-original/OpenTESArena/src/Game/Game.cpp:953:143: error: 'physicsJobThreadPool' was not declared in this scope; did you mean 'physicsThreadCount'?
+  953 |                                 this->physicsSystem.Update(static_cast<float>(clampedDeltaTime), frameTimer.physicsSteps, &physicsAllocator, &physicsJobThreadPool);
+      |                                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                               physicsThreadCount

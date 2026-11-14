@@ -1,0 +1,231 @@
+In file included from ../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:16:
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:20:59: error: too many initializers for 'JPH::BroadPhaseLayer'
+   20 |         static constexpr JPH::BroadPhaseLayer NON_MOVING(0);
+      |                                                           ^
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:21:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   21 |         static constexpr JPH::BroadPhaseLayer MOVING(1);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:22:55: error: too many initializers for 'JPH::BroadPhaseLayer'
+   22 |         static constexpr JPH::BroadPhaseLayer SENSOR(2);
+      |                                                       ^
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:23:65: error: too many initializers for 'JPH::BroadPhaseLayer'
+   23 |         static constexpr JPH::BroadPhaseLayer DEBUG_GHOST_MODE(3);
+      |                                                                 ^
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:24:83: error: 'const class JPH::BroadPhaseLayer' has no member named 'GetValue'
+   24 |         static const uint32_t NUM_LAYERS = static_cast<uint32_t>(DEBUG_GHOST_MODE.GetValue()) + 1;
+      |                                                                                   ^~~~~~~~
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:30:14: error: 'bool PhysicsObjectLayerPairFilter::ShouldCollide(JPH::ObjectLayer, JPH::ObjectLayer) const' marked 'override', but does not override
+   30 |         bool ShouldCollide(JPH::ObjectLayer object1, JPH::ObjectLayer object2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:40:18: error: 'uint32_t PhysicsBroadPhaseLayerInterface::GetNumBroadPhaseLayers() const' marked 'override', but does not override
+   40 |         uint32_t GetNumBroadPhaseLayers() const override;
+      |                  ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:41:30: error: 'JPH::BroadPhaseLayer PhysicsBroadPhaseLayerInterface::GetBroadPhaseLayer(JPH::ObjectLayer) const' marked 'override', but does not override
+   41 |         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer layer) const override;
+      |                              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/../Collision/PhysicsLayer.h:51:14: error: 'bool PhysicsObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer, JPH::BroadPhaseLayer) const' marked 'override', but does not override
+   51 |         bool ShouldCollide(JPH::ObjectLayer layer1, JPH::BroadPhaseLayer layer2) const override;
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In function 'bool {anonymous}::TryCreatePhysicsCollider(const WorldDouble3&, double, bool, bool, bool, JPH::PhysicsSystem&, JPH::BodyID*)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:53:67: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+   53 |                 JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                                   ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:61:22: error: 'CapsuleShapeSettings' is not a member of 'JPH'
+   61 |                 JPH::CapsuleShapeSettings capsuleShapeSettings(static_cast<float>(capsuleCylinderHalfHeight), static_cast<float>(capsuleRadius));
+      |                      ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:62:17: error: 'capsuleShapeSettings' was not declared in this scope
+   62 |                 capsuleShapeSettings.SetEmbedded(); // Marked embedded to prevent it from being freed when its ref count reaches 0.
+      |                 ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:65:22: error: 'JPH::ShapeSettings' has not been declared
+   65 |                 JPH::ShapeSettings::ShapeResult capsuleShapeResult = capsuleShapeSettings.Create();
+      |                      ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:66:21: error: 'capsuleShapeResult' was not declared in this scope
+   66 |                 if (capsuleShapeResult.HasError())
+      |                     ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:72:22: error: 'ShapeRefC' is not a member of 'JPH'
+   72 |                 JPH::ShapeRefC capsuleShape = capsuleShapeResult.Get();
+      |                      ^~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:77:28: error: 'Quat' in namespace 'JPH' does not name a type
+   77 |                 const JPH::Quat capsuleJoltQuat = JPH::Quat::sRotation(JPH::Vec3Arg::sAxisY(), 0.0f);
+      |                            ^~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:79:22: error: 'EMotionType' is not a member of 'JPH'
+   79 |                 JPH::EMotionType motionType = JPH::EMotionType::Kinematic;
+      |                      ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:82:25: error: 'motionType' was not declared in this scope; did you mean 'OptionType'?
+   82 |                         motionType = JPH::EMotionType::Static;
+      |                         ^~~~~~~~~~
+      |                         OptionType
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:82:43: error: 'JPH::EMotionType' has not been declared
+   82 |                         motionType = JPH::EMotionType::Static;
+      |                                           ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:86:25: error: 'motionType' was not declared in this scope; did you mean 'OptionType'?
+   86 |                         motionType = JPH::EMotionType::Dynamic;
+      |                         ^~~~~~~~~~
+      |                         OptionType
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:86:43: error: 'JPH::EMotionType' has not been declared
+   86 |                         motionType = JPH::EMotionType::Dynamic;
+      |                                           ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:90:22: error: 'BodyCreationSettings' is not a member of 'JPH'
+   90 |                 JPH::BodyCreationSettings capsuleSettings(capsuleShape, capsuleJoltPos, capsuleJoltQuat, motionType, capsuleObjectLayer);
+      |                      ^~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:91:17: error: 'capsuleSettings' was not declared in this scope
+   91 |                 capsuleSettings.mIsSensor = isSensor;
+      |                 ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:95:61: error: 'JPH::EAllowedDOFs' has not been declared
+   95 |                         capsuleSettings.mAllowedDOFs = JPH::EAllowedDOFs::TranslationX | JPH::EAllowedDOFs::TranslationZ; // Constant Y position.
+      |                                                             ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:95:95: error: 'JPH::EAllowedDOFs' has not been declared
+   95 |                         capsuleSettings.mAllowedDOFs = JPH::EAllowedDOFs::TranslationX | JPH::EAllowedDOFs::TranslationZ; // Constant Y position.
+      |                                                                                               ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:106:58: error: 'class JPH::BodyInterface' has no member named 'CreateBody'
+  106 |                 const JPH::Body *capsule = bodyInterface.CreateBody(capsuleSettings);
+      |                                                          ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:109:71: error: 'class JPH::PhysicsSystem' has no member named 'GetNumBodies'
+  109 |                         const uint32_t totalBodyCount = physicsSystem.GetNumBodies();
+      |                                                                       ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:114:61: error: 'const class JPH::Body' has no member named 'GetID'
+  114 |                 const JPH::BodyID &capsuleBodyID = capsule->GetID();
+      |                                                             ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:115:31: error: 'class JPH::BodyInterface' has no member named 'AddBody'
+  115 |                 bodyInterface.AddBody(capsuleBodyID, JPH::EActivation::Activate); // @todo: inefficient to add one at a time
+      |                               ^~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:115:59: error: 'JPH::EActivation' has not been declared
+  115 |                 bodyInterface.AddBody(capsuleBodyID, JPH::EActivation::Activate); // @todo: inefficient to add one at a time
+      |                                                           ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::initializeEntity(EntityInstance&, EntityInstanceID, const EntityDefinition&, const EntityAnimationDefinition&, const EntityInitInfo&, Random&, JPH::PhysicsSystem&, Renderer&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:537:67: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+  537 |                 JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                                   ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:566:39: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+  566 |                         bodyInterface.SetLinearVelocity(entityInst.physicsBodyID, projectilePhysicsVelocity);
+      |                                       ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:567:39: error: 'class JPH::BodyInterface' has no member named 'SetMotionType'
+  567 |                         bodyInterface.SetMotionType(entityInst.physicsBodyID, JPH::EMotionType::Dynamic, JPH::EActivation::Activate);
+      |                                       ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:567:84: error: 'JPH::EMotionType' has not been declared
+  567 |                         bodyInterface.SetMotionType(entityInst.physicsBodyID, JPH::EMotionType::Dynamic, JPH::EActivation::Activate);
+      |                                                                                    ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:567:111: error: 'JPH::EActivation' has not been declared
+  567 |                         bodyInterface.SetMotionType(entityInst.physicsBodyID, JPH::EMotionType::Dynamic, JPH::EActivation::Activate);
+      |                                                                                                               ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:568:39: error: 'class JPH::BodyInterface' has no member named 'SetGravityFactor'
+  568 |                         bodyInterface.SetGravityFactor(entityInst.physicsBodyID, static_cast<float>(projectileGravity));
+      |                                       ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::updateCitizenBehaviors(double, const WorldDouble2&, bool, bool, Random&, JPH::PhysicsSystem&, const VoxelChunkManager&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1341:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 1341 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1400:47: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1400 |                                 bodyInterface.SetLinearVelocity(physicsBodyID, JPH::Vec3::sZero());
+      |                                               ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1400:91: error: 'sZero' is not a member of 'JPH::Vec3'
+ 1400 |                                 bodyInterface.SetLinearVelocity(physicsBodyID, JPH::Vec3::sZero());
+      |                                                                                           ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1507:39: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1507 |                         bodyInterface.SetLinearVelocity(physicsBodyID, newEntityPhysicsVelocity);
+      |                                       ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::updateEnemyBehaviors(double, const WorldDouble3&, Player&, Game&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1517:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 1517 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1603:47: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1603 |                                 bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                               ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1603:92: error: 'sZero' is not a member of 'JPH::RVec3' {aka 'JPH::Vec3'}
+ 1603 |                                 bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                                                                            ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1631:55: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1631 |                                         bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                                       ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1631:100: error: 'sZero' is not a member of 'JPH::RVec3' {aka 'JPH::Vec3'}
+ 1631 |                                         bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                                                                                    ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1636:47: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1636 |                                 bodyInterface.SetLinearVelocity(physicsBodyID, physicsVelocity);
+      |                                               ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1643:39: error: 'class JPH::BodyInterface' has no member named 'SetLinearVelocity'
+ 1643 |                         bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                       ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1643:84: error: 'sZero' is not a member of 'JPH::RVec3' {aka 'JPH::Vec3'}
+ 1643 |                         bodyInterface.SetLinearVelocity(physicsBodyID, JPH::RVec3::sZero());
+      |                                                                                    ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::updateFadedElevatedPlatforms(EntityChunk&, const VoxelChunk&, double, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1868:91: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 1868 |                                         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1870:99: error: 'class JPH::BodyInterface' has no member named 'GetPosition'
+ 1870 |                                         const JPH::RVec3 oldEntityPhysicsPosition = bodyInterface.GetPosition(entityPhysicsBodyID);
+      |                                                                                                   ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1871:52: error: 'ShapeRefC' in namespace 'JPH' does not name a type
+ 1871 |                                         const JPH::ShapeRefC entityPhysicsShape = bodyInterface.GetShape(entityPhysicsBodyID);
+      |                                                    ^~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1872:52: error: 'AABox' in namespace 'JPH' does not name a type
+ 1872 |                                         const JPH::AABox entityColliderBBox = entityPhysicsShape->GetLocalBounds();
+      |                                                    ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1873:76: error: 'entityColliderBBox' was not declared in this scope; did you mean 'entityColliderHeight'?
+ 1873 |                                         const float entityColliderHeight = entityColliderBBox.GetSize().GetY();
+      |                                                                            ^~~~~~~~~~~~~~~~~~
+      |                                                                            entityColliderHeight
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1879:55: error: 'class JPH::BodyInterface' has no member named 'SetPosition'
+ 1879 |                                         bodyInterface.SetPosition(entityPhysicsBodyID, newEntityPhysicsPosition, JPH::EActivation::Activate);
+      |                                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1879:119: error: 'JPH::EActivation' has not been declared
+ 1879 |                                         bodyInterface.SetPosition(entityPhysicsBodyID, newEntityPhysicsPosition, JPH::EActivation::Activate);
+      |                                                                                                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::updateDeathStates(JPH::PhysicsSystem&, AudioManager&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1888:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 1888 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1947:63: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+ 1947 |                                                 bodyInterface.RemoveBody(physicsBodyID);
+      |                                                               ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:1948:63: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+ 1948 |                                                 bodyInterface.DestroyBody(physicsBodyID);
+      |                                                               ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::updatePostPhysicsStep(const VoxelChunkManager&, JPH::PhysicsSystem&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2233:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 2233 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2245:66: error: 'class JPH::BodyInterface' has no member named 'GetPosition'
+ 2245 |                 const JPH::RVec3 physicsPosition = bodyInterface.GetPosition(physicsBodyID);
+      |                                                                  ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2246:28: error: 'ShapeRefC' in namespace 'JPH' does not name a type
+ 2246 |                 const JPH::ShapeRefC physicsShape = bodyInterface.GetShape(physicsBodyID);
+      |                            ^~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2247:28: error: 'AABox' in namespace 'JPH' does not name a type
+ 2247 |                 const JPH::AABox physicsColliderBBox = physicsShape->GetLocalBounds();
+      |                            ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2248:53: error: 'physicsColliderBBox' was not declared in this scope; did you mean 'physicsColliderHeight'?
+ 2248 |                 const float physicsColliderHeight = physicsColliderBBox.GetSize().GetY();
+      |                                                     ^~~~~~~~~~~~~~~~~~~
+      |                                                     physicsColliderHeight
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2270:39: error: 'class JPH::BodyInterface' has no member named 'SetPosition'
+ 2270 |                         bodyInterface.SetPosition(physicsBodyID, rewindedPhysicsPosition, JPH::EActivation::Activate);
+      |                                       ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2270:96: error: 'JPH::EActivation' has not been declared
+ 2270 |                         bodyInterface.SetPosition(physicsBodyID, rewindedPhysicsPosition, JPH::EActivation::Activate);
+      |                                                                                                ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In lambda function:
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2287:66: error: 'class JPH::BodyInterface' has no member named 'GetPosition'
+ 2287 |                 const JPH::RVec3 physicsPosition = bodyInterface.GetPosition(physicsBodyID);
+      |                                                                  ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2288:28: error: 'ShapeRefC' in namespace 'JPH' does not name a type
+ 2288 |                 const JPH::ShapeRefC physicsShape = bodyInterface.GetShape(physicsBodyID);
+      |                            ^~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2289:28: error: 'AABox' in namespace 'JPH' does not name a type
+ 2289 |                 const JPH::AABox physicsColliderBBox = physicsShape->GetLocalBounds();
+      |                            ^~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2290:53: error: 'physicsColliderBBox' was not declared in this scope; did you mean 'physicsColliderHeight'?
+ 2290 |                 const float physicsColliderHeight = physicsColliderBBox.GetSize().GetY();
+      |                                                     ^~~~~~~~~~~~~~~~~~~
+      |                                                     physicsColliderHeight
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp: In member function 'void EntityChunkManager::endFrame(JPH::PhysicsSystem&, Renderer&)':
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2420:59: error: 'class JPH::PhysicsSystem' has no member named 'GetBodyInterface'
+ 2420 |         JPH::BodyInterface &bodyInterface = physicsSystem.GetBodyInterface();
+      |                                                           ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2489:39: error: 'class JPH::BodyInterface' has no member named 'RemoveBody'
+ 2489 |                         bodyInterface.RemoveBody(physicsBodyID);
+      |                                       ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Entities/EntityChunkManager.cpp:2490:39: error: 'class JPH::BodyInterface' has no member named 'DestroyBody'
+ 2490 |                         bodyInterface.DestroyBody(physicsBodyID);
+      |                                       ^~~~~~~~~~~

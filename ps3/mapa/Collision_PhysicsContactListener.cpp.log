@@ -1,0 +1,122 @@
+In file included from ../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:7:
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.h:15:29: error: 'JPH::ValidateResult PhysicsContactListener::OnContactValidate(const JPH::Body&, const JPH::Body&, JPH::RVec3Arg, const JPH::CollideShapeResult&)' marked 'override', but does not override
+   15 |         JPH::ValidateResult OnContactValidate(const JPH::Body &body1, const JPH::Body &body2, JPH::RVec3Arg baseOffset, const JPH::CollideShapeResult &collisionResult) override;
+      |                             ^~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.h:16:14: error: 'void PhysicsContactListener::OnContactAdded(const JPH::Body&, const JPH::Body&, const JPH::ContactManifold&, JPH::ContactSettings&)' marked 'override', but does not override
+   16 |         void OnContactAdded(const JPH::Body &body1, const JPH::Body &body2, const JPH::ContactManifold &manifold, JPH::ContactSettings &settings) override;
+      |              ^~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.h:17:14: error: 'void PhysicsContactListener::OnContactPersisted(const JPH::Body&, const JPH::Body&, const JPH::ContactManifold&, JPH::ContactSettings&)' marked 'override', but does not override
+   17 |         void OnContactPersisted(const JPH::Body &body1, const JPH::Body &body2, const JPH::ContactManifold &manifold, JPH::ContactSettings &settings) override;
+      |              ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.h:18:14: error: 'void PhysicsContactListener::OnContactRemoved(const JPH::SubShapeIDPair&)' marked 'override', but does not override
+   18 |         void OnContactRemoved(const JPH::SubShapeIDPair &subShapePair) override;
+      |              ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:21:14: error: 'mutex' in namespace 'std' does not name a type
+   21 |         std::mutex PlayerVsVoxelMutex;
+      |              ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:14:1: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+   13 | #include "../World/MapType.h"
+  +++ |+#include <mutex>
+   14 | 
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:22:14: error: 'mutex' in namespace 'std' does not name a type
+   22 |         std::mutex ProjectileVsVoxelMutex;
+      |              ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:22:9: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+   22 |         std::mutex ProjectileVsVoxelMutex;
+      |         ^~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:23:14: error: 'mutex' in namespace 'std' does not name a type
+   23 |         std::mutex ProjectileVsEntityMutex;
+      |              ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:23:9: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+   23 |         std::mutex ProjectileVsEntityMutex;
+      |         ^~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In function 'WorldInt3 {anonymous}::GetVoxelBodyWorldVoxel(const JPH::Body&, JPH::SubShapeID, double)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:29:61: error: 'sReplicate' is not a member of 'JPH::Vec3'
+   29 |                 const JPH::Vec3 otherBodyScale = JPH::Vec3::sReplicate(1.0f);
+      |                                                             ^~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:33:28: error: 'TransformedShape' in namespace 'JPH' does not name a type
+   33 |                 const JPH::TransformedShape otherSubShapeTransformed = body.GetShape()->GetSubShapeTransformedShape(subShapeID, body.GetCenterOfMassPosition(), body.GetRotation(), otherBodyScale, remainderSubShapeID);
+      |                            ^~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:35:58: error: 'otherSubShapeTransformed' was not declared in this scope
+   35 |                 const JPH::RVec3 otherSubShapePosition = otherSubShapeTransformed.mShapePositionCOM;
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In function 'void {anonymous}::OnPlayerVsVoxelContactAdded(const JPH::Body&, const JPH::Body&, JPH::SubShapeID, bool, Game&)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:50:38: error: 'mutex' is not a member of 'std'
+   50 |                 std::lock_guard<std::mutex> lockGuard(PlayerVsVoxelMutex);
+      |                                      ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:50:38: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:50:43: error: template argument 1 is invalid
+   50 |                 std::lock_guard<std::mutex> lockGuard(PlayerVsVoxelMutex);
+      |                                           ^
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:50:55: error: 'PlayerVsVoxelMutex' was not declared in this scope
+   50 |                 std::lock_guard<std::mutex> lockGuard(PlayerVsVoxelMutex);
+      |                                                       ^~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:72:74: error: 'const class JPH::Body' has no member named 'GetCenterOfMassPosition'
+   72 |                         const JPH::RVec3 playerBodyPosition = playerBody.GetCenterOfMassPosition();
+      |                                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In function 'void {anonymous}::OnProjectileVsVoxelContactAdded(const JPH::Body&, EntityInstanceID, VfxEntityAnimationType, const JPH::Body&, JPH::SubShapeID, bool, Game&)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:100:38: error: 'mutex' is not a member of 'std'
+  100 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsVoxelMutex);
+      |                                      ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:100:38: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:100:43: error: template argument 1 is invalid
+  100 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsVoxelMutex);
+      |                                           ^
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:100:55: error: 'ProjectileVsVoxelMutex' was not declared in this scope
+  100 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsVoxelMutex);
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:109:85: error: 'const class JPH::Body' has no member named 'GetPosition'
+  109 |                         const JPH::RVec3 projectilePhysicsPosition = projectileBody.GetPosition();
+      |                                                                                     ^~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In function 'void {anonymous}::OnProjectileVsEntityContactAdded(const JPH::Body&, EntityInstanceID, VfxEntityAnimationType, const JPH::Body&, EntityInstanceID, Game&)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:160:38: error: 'mutex' is not a member of 'std'
+  160 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsEntityMutex);
+      |                                      ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:160:38: note: 'std::mutex' is defined in header '<mutex>'; did you forget to '#include <mutex>'?
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:160:43: error: template argument 1 is invalid
+  160 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsEntityMutex);
+      |                                           ^
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:160:55: error: 'ProjectileVsEntityMutex' was not declared in this scope
+  160 |                 std::lock_guard<std::mutex> lockGuard(ProjectileVsEntityMutex);
+      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In member function 'JPH::ValidateResult PhysicsContactListener::OnContactValidate(const JPH::Body&, const JPH::Body&, JPH::RVec3Arg, const JPH::CollideShapeResult&)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:176:37: error: 'AcceptAllContactsForThisBodyPair' is not a member of 'JPH::ValidateResult'
+  176 |         return JPH::ValidateResult::AcceptAllContactsForThisBodyPair;
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp: In member function 'void PhysicsContactListener::OnContactAdded(const JPH::Body&, const JPH::Body&, const JPH::ContactManifold&, JPH::ContactSettings&)':
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:185:67: error: 'class JPH::Character' has no member named 'GetBodyID'
+  185 |         const JPH::BodyID playerBodyID = player.physicsCharacter->GetBodyID();
+      |                                                                   ^~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:196:35: error: 'const class JPH::Body' has no member named 'GetID'
+  196 |         if (playerBodyID == body1.GetID())
+      |                                   ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:200:44: error: 'const class JPH::ContactManifold' has no member named 'mSubShapeID2'
+  200 |                 otherSubShapeID = manifold.mSubShapeID2;
+      |                                            ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:202:40: error: 'const class JPH::Body' has no member named 'GetID'
+  202 |         else if (playerBodyID == body2.GetID())
+      |                                        ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:206:44: error: 'const class JPH::ContactManifold' has no member named 'mSubShapeID1'
+  206 |                 otherSubShapeID = manifold.mSubShapeID1;
+      |                                            ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:221:63: error: 'const class JPH::Body' has no member named 'GetID'
+  221 |                         if (entityInst.physicsBodyID == body1.GetID())
+      |                                                               ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:227:60: error: 'const class JPH::ContactManifold' has no member named 'mSubShapeID2'
+  227 |                                 otherSubShapeID = manifold.mSubShapeID2;
+      |                                                            ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:230:68: error: 'const class JPH::Body' has no member named 'GetID'
+  230 |                         else if (entityInst.physicsBodyID == body2.GetID())
+      |                                                                    ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:236:60: error: 'const class JPH::ContactManifold' has no member named 'mSubShapeID1'
+  236 |                                 otherSubShapeID = manifold.mSubShapeID1;
+      |                                                            ^~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:248:52: error: 'const class JPH::Body' has no member named 'GetID'
+  248 |         const JPH::BodyID otherBodyID = otherBody->GetID();
+      |                                                    ^~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:258:98: error: 'const class JPH::Body' has no member named 'IsSensor'
+  258 |                 OnPlayerVsVoxelContactAdded(*playerBody, *otherBody, otherSubShapeID, otherBody->IsSensor(), this->game);
+      |                                                                                                  ^~~~~~~~
+../juego-original/OpenTESArena/src/Collision/PhysicsContactListener.cpp:269:153: error: 'const class JPH::Body' has no member named 'IsSensor'
+  269 |                 OnProjectileVsVoxelContactAdded(*projectileBody, projectileEntityInstID, projectileVfxAnimType, *otherBody, otherSubShapeID, otherBody->IsSensor(), this->game);
+      |                                                                                                                                                         ^~~~~~~~

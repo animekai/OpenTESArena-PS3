@@ -1,0 +1,25 @@
+../juego-original/OpenTESArena/src/Main.cpp: In function 'int main(int, char**)':
+../juego-original/OpenTESArena/src/Main.cpp:29:14: error: 'RegisterDefaultAllocator' is not a member of 'JPH'
+   29 |         JPH::RegisterDefaultAllocator();
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:30:14: error: 'JPH::Factory' has not been declared
+   30 |         JPH::Factory::sInstance = new JPH::Factory();
+      |              ^~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:30:39: error: expected type-specifier
+   30 |         JPH::Factory::sInstance = new JPH::Factory();
+      |                                       ^~~
+../juego-original/OpenTESArena/src/Main.cpp:31:14: error: 'RegisterTypes' is not a member of 'JPH'
+   31 |         JPH::RegisterTypes();
+      |              ^~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:49:14: error: 'UnregisterTypes' is not a member of 'JPH'
+   49 |         JPH::UnregisterTypes();
+      |              ^~~~~~~~~~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:50:18: error: 'JPH::Factory' has not been declared
+   50 |         if (JPH::Factory::sInstance != nullptr)
+      |                  ^~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:52:29: error: 'JPH::Factory' has not been declared
+   52 |                 delete JPH::Factory::sInstance;
+      |                             ^~~~~~~
+../juego-original/OpenTESArena/src/Main.cpp:53:22: error: 'JPH::Factory' has not been declared
+   53 |                 JPH::Factory::sInstance = nullptr;
+      |                      ^~~~~~~
