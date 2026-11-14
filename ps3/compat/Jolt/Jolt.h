@@ -43,3 +43,5 @@ namespace JPH
     class StaticCompoundShape : public CompoundShape {};
     class DebugRendererSimple {};
 }
+
+#include "Jolt/auto_types.h"
