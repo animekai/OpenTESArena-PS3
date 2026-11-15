@@ -634,3 +634,5 @@ typedef short ALshort; typedef unsigned short ALushort; typedef void ALvoid;
 #define AL_VOCAL_MORPHER_WAVEFORM_SAWTOOTH 0
 #define AL_VOCAL_MORPHER_WAVEFORM_SINUSOID 0
 #define AL_VOCAL_MORPHER_WAVEFORM_TRIANGLE 0
+
+#include "al_fn.h"

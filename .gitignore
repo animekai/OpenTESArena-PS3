@@ -15,3 +15,8 @@ pruebas/
 ps3/build_test/
 ps3/*.txt
 ps3/Makefile.*
+ps3/obj/
+ps3/stubs/
+ps3/mapa/
+ps3/informe*.txt
+ps3/*_salida.txt
