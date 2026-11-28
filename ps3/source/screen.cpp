@@ -42,6 +42,10 @@ bool screenInit()
     vconfig.pitch = res.width * sizeof(uint32_t);
     vconfig.aspect = state.displayMode.aspect;
     if (videoConfigure(0, &vconfig, nullptr, 0) != 0) { printf("videoConfigure fallo\n"); return false; }
+    for (int i = 0; i < 100; i++) { 
+        if (videoGetState(0, 0, &state) == 0 && state.state == VIDEO_STATE_ENABLED) break; 
+        usleep(10000); 
+    }
     if (videoGetState(0, 0, &state) != 0) { printf("videoGetState2 fallo\n"); return false; }
 
     gcmSetFlipMode(GCM_FLIP_VSYNC);

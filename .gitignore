@@ -1,22 +1,35 @@
+# Datos del juego (no redistribuir)
 datos/
+juego-original/
+assets/
+assets_ost/
 *.BSA
 *.bsa
 *.INF
 *.MIF
 *.EXE
+
+# Artefactos de compilación
 build/
-*.elf
-*.self
-*.pkg
-juego-original/
-*.bak
-ps3/pruebas/
-pruebas/
-ps3/build_test/
-ps3/*.txt
-ps3/Makefile.*
+ps3/build/
+ps3/builds/
 ps3/obj/
 ps3/stubs/
 ps3/mapa/
+ps3/pruebas/
+pruebas/
+*.elf
+*.self
+*.pkg
+!OpenTESArena-PS3*.pkg
+!OpenTESArena_PS3_*.pkg
+*.gnpdrm.pkg
+*.bak
+!backups/OpenTESArena_PS3_*.pkg
+
+# Logs y temporales
+ps3/*.txt
 ps3/informe*.txt
 ps3/*_salida.txt
+ps3/make*.log
+*.log
