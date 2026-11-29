@@ -1,49 +1,73 @@
-# OpenTESArena-PS3
+# OpenTESArena PS3
 
-<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/be66f3a0-d8c7-4f8f-bdb5-d648caa5f1d0" />
+<p align="center">
+  <img width="720" alt="OpenTESArena PS3 - Main Menu visible en RPCS3" src="https://github.com/user-attachments/assets/be66f3a0-d8c7-4f8f-bdb5-d648caa5f1d0" />
+</p>
 
+<p align="center">
+  Port experimental de <b>OpenTESArena</b> a <b>PlayStation 3</b> con PSL1GHT + SDL2.
+  <br/>
+  <sub>Estado actual: motor completo arrancando y MainMenu visible en RPCS3.</sub>
+</p>
 
-Proyecto experimental para llevar **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un motor de código abierto para *The Elder Scrolls: Arena* (1994), a la **PlayStation 3** usando el SDK homebrew [PSL1GHT](https://github.com/ps3dev/PSL1GHT).
+---
 
-> **Estado: etapa inicial.** Todavía no se puede jugar. Por ahora se está comprobando, pieza por pieza, qué partes del motor funcionan en la arquitectura de la PS3.
+## 🎯 Objetivo
 
-## Objetivo
+Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un motor open source para *The Elder Scrolls: Arena* (1994), de forma nativa en PS3 con firmware personalizado.
 
-Que Arena corra de forma nativa en una PS3 con firmware personalizado, usando el motor de OpenTESArena (renderer por software + SDL2).
+> ⚠️ **Proyecto en desarrollo activo.** Todavía no es jugable completo, pero ya hay hitos reales del motor corriendo en emulador.
 
-## Avance
+## ✅ Hito actual
+
+- El motor completo compila/enlaza (297 fuentes) y genera `.fake.self`.
+- RPCS3 llega al loop estable del juego.
+- Se reproduce la cinemática FLC y se muestra el **MainMenu**.
+- Se corrigió la pantalla negra en PS3: en SDL2/PS3 se renderiza directo al framebuffer (evitando `SDL_TEXTUREACCESS_TARGET`).
+- El log PS3 escribe telemetría en `/dev_hdd0/opentesarena_ps3.log` con timestamps, heartbeat 500ms y memoria.
+
+## 🗺️ Avance
 
 | Etapa | Descripción | Estado |
-|---|---|---|
-| 0 | Toolchain PSL1GHT en WSL, "Hello World" y gráficos de prueba en el emulador RPCS3 | Hecho |
-| 1 | Cargar con las clases del motor (VFS, BSA, IMG, COL) la pantalla de título de Arena y mostrarla con SDL2 | Hecho (en RPCS3) |
-| 2 | Compilar/enlazar motor completo (297 fuentes) y arrancar loop estable en RPCS3 | Hecho (en RPCS3) |
-| 3 | Cinemática FLC y MainMenu visibles en RPCS3 | Hecho (en RPCS3) |
-| 4 | Entrada con mando, audio y navegación de menús | En progreso |
-| 5 | Sustituir Jolt Physics por colisiones simples/jugables en PS3 | Pendiente |
-| 6 | Empaquetado (.pkg) y pruebas en PS3 real | Pendiente |
+|:---:|---|:---:|
+| 0 | Toolchain PSL1GHT en WSL, Hello World y pruebas gráficas en RPCS3 | ✅ Hecho |
+| 1 | Carga de clases base del motor (VFS, BSA, IMG, COL) y pantalla de título | ✅ Hecho |
+| 2 | Motor completo compilando/enlazando y loop estable en RPCS3 | ✅ Hecho |
+| 3 | Cinemática FLC + MainMenu visibles en RPCS3 | ✅ Hecho |
+| 4 | Input de mando, audio y navegación real de menús | 🚧 En progreso |
+| 5 | Física/jugabilidad adaptada a PS3 (sin Jolt completo) | ⏳ Pendiente |
+| 6 | Empaquetado `.pkg` y pruebas en PS3 real | ⏳ Pendiente |
 
-### Lo aprendido hasta ahora
+## 🧠 Hallazgos técnicos
 
-- Los datos de Arena se leen con helpers little-endian (`Bytes::getLE*`), así que el *byte-swap* para la PPU (big-endian) casi no requiere parches.
-- El C++20 del motor compila con `ppu-g++ 13.2` usando `-std=gnu++20 -D_GNU_SOURCE`.
-- El `libstdc++` del toolchain se compila sin hilos (`std::thread` y `std::mutex` no funcionan), y `std::snprintf` y varias funciones POSIX no existen: ver `ps3/compat/`.
-- Referenciar `std::cerr` o `std::cout` arrastra el inicializador de `iostream`, que bloquea el arranque en este entorno. `ps3/compat/Debug.cpp` es una copia de `Debug.cpp` sin `iostream`.
-- En RPCS3 hay que arrancar el `.fake.self`; el `.elf` crudo falla.
-- En SDL2/PS3, `SDL_TEXTUREACCESS_TARGET` (`nativeTexture`) puede presentarse negro: en PS3 se renderiza directo al framebuffer.
-- El log PS3 debe usar estado compartido (singleton) entre unidades de traducción; `static` en header causa logs truncados por TU.
+- **Big-endian PPU:** los datos de Arena son mayormente little-endian; se usan helpers `Bytes::getLE*` y byte-swaps donde aplica.
+- **SDL2/PS3 render target:** `SDL_TEXTUREACCESS_TARGET` puede salir negro; en PS3 se renderiza directo al framebuffer.
+- **Logging PS3:** evitar `static` en headers para estado de log; usar singleton compartido entre unidades de traducción.
+- **C++/toolchain:** compilación con `ppu-g++` y flags de compatibilidad; `std::thread`/partes de libstdc++ no son confiables en este entorno, por eso hay shims en `ps3/compat/`.
+- **RPCS3:** arrancar con `.fake.self`; el `.elf` crudo no es la ruta correcta.
 
-## Estructura
+## 📁 Estructura
+
+```text
 ps3/
-source/ programa de prueba (main.cpp)
-compat/ shims y parches para PSL1GHT/newlib
-Makefile basado en ppu_rules del SDK
-juego-original/ clon de OpenTESArena (no incluido en este repositorio)
+  source/          Código de arranque/port PS3
+  compat/          Shims y parches para PSL1GHT/newlib/SDL/toolchain
+  tools/           Scripts de build, smoke RPCS3 y deploy
+  Makefile         Build principal
+juego-original/    Clon de OpenTESArena (no incluido en este repo)
+backups/           PKGs generados (local/ignorado según gitignore)
+```
 
+## 🛠️ Compilar
 
-## Compilar
+### Requisitos
 
-Requisitos: Linux o WSL con [ps3toolchain](https://github.com/ps3dev/ps3toolchain), PSL1GHT y SDL2 para PS3 (portlibs).
+- Linux o WSL
+- [ps3toolchain](https://github.com/ps3dev/ps3toolchain) + [PSL1GHT](https://github.com/ps3dev/PSL1GHT)
+- SDL2 para PS3 (portlibs)
+- Clon de OpenTESArena en `juego-original/`
+
+### Build rápido
 
 ```bash
 git clone https://github.com/afritz1/OpenTESArena.git juego-original
@@ -53,16 +77,18 @@ cd ps3
 make
 ```
 
-Resultado: `etapa1.fake.self`, que se puede abrir en RPCS3 (*File → Boot SELF/ELF*).
+> Dependiendo del script/target usado, la salida puede ser `.self/.fake.self/.pkg`. Para smoke en RPCS3 se usa `ps3/tools/rpcs3_smoke.py`.
 
-## Datos del juego
+## 🎮 Datos del juego
 
-**Este repositorio no incluye ningún archivo de Arena.** Necesitas tu propia copia del juego (por ejemplo, la versión de GOG) y copiarla a `/dev_hdd0/ARENA` en la PS3 (o en la carpeta `dev_hdd0` de RPCS3).
+Este repositorio **no incluye** archivos de *The Elder Scrolls: Arena*. Necesitas tu copia legal del juego (por ejemplo GOG) y colocar sus datos en la ruta esperada por el port (en RPCS3: carpeta `dev_hdd0` del emulador; en PS3: `/dev_hdd0/opentesarena_ps3/`).
 
-## Créditos
+## 🙌 Créditos
 
-- [OpenTESArena](https://github.com/afritz1/OpenTESArena) por Aaron Fritz y colaboradores (licencia MIT).
+- [OpenTESArena](https://github.com/afritz1/OpenTESArena) por Aaron Fritz y colaboradores (MIT).
 - [PSL1GHT](https://github.com/ps3dev/PSL1GHT) y [ps3toolchain](https://github.com/ps3dev/ps3toolchain).
-- Este proyecto cuenta con el apoyo de **Claude** (Anthropic) como asistente de desarrollo para el análisis, la depuración y la escritura de código.
+- Desarrollo asistido por **Claude** (Anthropic) y **OpenCode/Big Pickle** para análisis, depuración y port.
 
-*The Elder Scrolls* es marca de Bethesda Softworks. Este es un proyecto de aficionados, sin relación con Bethesda.
+---
+
+<sub>*The Elder Scrolls* es marca de Bethesda Softworks. Proyecto de aficionados, sin relación con Bethesda.</sub>
