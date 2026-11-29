@@ -17,10 +17,11 @@ Que Arena corra de forma nativa en una PS3 con firmware personalizado, usando el
 |---|---|---|
 | 0 | Toolchain PSL1GHT en WSL, "Hello World" y gráficos de prueba en el emulador RPCS3 | Hecho |
 | 1 | Cargar con las clases del motor (VFS, BSA, IMG, COL) la pantalla de título de Arena y mostrarla con SDL2 | Hecho (en RPCS3) |
-| 2 | Renderer por software del motor sobre SDL2 en PS3 | Pendiente |
-| 3 | Sustituir Jolt Physics por un sistema de colisiones simple | Pendiente |
-| 4 | Entrada con mando, audio y menús | Pendiente |
-| 5 | Empaquetado (.pkg) y pruebas en PS3 real | Pendiente |
+| 2 | Compilar/enlazar motor completo (297 fuentes) y arrancar loop estable en RPCS3 | Hecho (en RPCS3) |
+| 3 | Cinemática FLC y MainMenu visibles en RPCS3 | Hecho (en RPCS3) |
+| 4 | Entrada con mando, audio y navegación de menús | En progreso |
+| 5 | Sustituir Jolt Physics por colisiones simples/jugables en PS3 | Pendiente |
+| 6 | Empaquetado (.pkg) y pruebas en PS3 real | Pendiente |
 
 ### Lo aprendido hasta ahora
 
@@ -29,6 +30,8 @@ Que Arena corra de forma nativa en una PS3 con firmware personalizado, usando el
 - El `libstdc++` del toolchain se compila sin hilos (`std::thread` y `std::mutex` no funcionan), y `std::snprintf` y varias funciones POSIX no existen: ver `ps3/compat/`.
 - Referenciar `std::cerr` o `std::cout` arrastra el inicializador de `iostream`, que bloquea el arranque en este entorno. `ps3/compat/Debug.cpp` es una copia de `Debug.cpp` sin `iostream`.
 - En RPCS3 hay que arrancar el `.fake.self`; el `.elf` crudo falla.
+- En SDL2/PS3, `SDL_TEXTUREACCESS_TARGET` (`nativeTexture`) puede presentarse negro: en PS3 se renderiza directo al framebuffer.
+- El log PS3 debe usar estado compartido (singleton) entre unidades de traducción; `static` en header causa logs truncados por TU.
 
 ## Estructura
 ps3/

@@ -32,7 +32,7 @@ INCLUDES := compat $(ENGINE) $(ENGINE)/OpenTESArena/src $(ENGINE)/OpenTESArena/s
 LIBDIRS  := $(PS3DEV)/portlibs/ppu
 
 CFLAGS   = -O2 -Wall -mcpu=cell $(MACHDEP) $(INCLUDE) -I$(PS3DEV)/portlibs/ppu/include/SDL2
-CXXFLAGS = -DNDEBUG -std=gnu++20 -fpermissive -D_GNU_SOURCE -include ps3_compat.h -DOPENTESARENA_PKG_NAME=\"$(PKG_NAME)\" $(CFLAGS)
+CXXFLAGS = -DNDEBUG -std=gnu++20 -fpermissive -D_GNU_SOURCE -D__PS3__ -include ps3_compat.h -DOPENTESARENA_PKG_NAME=\"$(PKG_NAME)\" $(CFLAGS)
 LDFLAGS  = $(MACHDEP) -Wl,-Map,$(notdir $@).map
 LIBS     := -lSDL2main -lSDL2 -lrsx -lgcm_sys -lio -laudio -lsysutil -lsysmodule -lrt -llv2 -lm
 
