@@ -17,6 +17,7 @@ LOG_CANDIDATES = [
 ]
 TTY = RPCS3_DIR / "log" / "TTY.log"
 RPCS3_LOG = RPCS3_DIR / "log" / "RPCS3.log"
+CACHE = RPCS3_DIR / "cache"
 
 
 def win_path(p: Path) -> str:
@@ -60,6 +61,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("self_path")
     ap.add_argument("--seconds", type=int, default=300)
+    ap.add_argument("--clean-cache", action="store_true",
+                    help="borra las cachés PPU generadas por este harness al terminar")
     args = ap.parse_args()
     src = Path(args.self_path).resolve()
     dst = RPCS3_DIR / "OpenTESArena_PS3_test.fake.self"
@@ -80,6 +83,12 @@ def main():
     kill_rpcs3()
     time.sleep(2)
     collect()
+    if args.clean_cache:
+        removed = 0
+        for p in CACHE.glob("ppu-*-OpenTESArena_PS3_test.fake.self"):
+            shutil.rmtree(p, ignore_errors=True)
+            removed += 1
+        print(f"[CACHE] borradas {removed} cachés PPU de OpenTESArena")
 
 
 if __name__ == "__main__":
