@@ -33,12 +33,19 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 |---|---|
 | `NOWAITFLIP` (binario de las 20:54) | ✅ Menú visible, heartbeats y frames hasta 63 |
 | Recompilación de `Game.cpp` / renderer | ❌ Cuelga tras `Game::init OK` (`prepareStartupContext` / `handleContextChanges`) |
+| Trazas en `UiManager::beginContext` / `MainMenuUI::create` (`UIMGR`, `MMTRACE`) | ✅ Ambas callbacks terminan; el cuelga real está en `SDL_RenderPresent()`, no en la lógica del menú |
+| `gcmSetWaitFlip` real (`WAITREAL`) | ❌ `gcmGetFlipStatus()` nunca baja en RPCS3: SDL queda en busy-wait con CPU al 100 % |
+| `gcmSetWaitFlip` real + `gcmGetFlipStatus()` falsificado (`ASYNC`) | ❌ Mismo cuelga en `phase 63 present-begin` |
+| `gcmSetFlipImmediate` (`FLIIMM`, `FLIIMM2`) | ❌ Se corta en el frame 1–2 durante `SdlUiRenderer::draw` |
+| No-op + limitar presentación a 30 Hz (`THROTTLE`) | ❌ Solo retrasa el cuelga: 4 s → 5,7 s, siempre en el frame 64 |
+| `gcmSetFlipStatus()` sin wait (`DRAIN`) | ❌ Idéntico límite en el frame 64 |
 | `gcmResetFlipStatus()` en init o en el wrapper | ❌ Rompe el arranque |
-| `--wrap=gcmSetWaitFlip` no-op, sin wrapper, `gcmSetFlipImmediate`, espera antes del flip | ❌ Ninguno supera el cuelga del build recompilado |
 | Builds limpios (`obj_clean`) | ❌ Cuelgan en constructores estáticos antes de `main()` |
 | VSync `Auto` en RPCS3 | ❌ No cambia el límite del frame 63 |
 
-Conclusión: el único binario validado es el respaldo `NOWAITFLIP`; no se recompiló ni se envió ningún PKG a la consola mientras no haya un hito navegable.
+**Desensamblado de `libSDL2.a` (`SDL_PSL1GHTrender.o`):** `PSL1GHT_RenderPresent()` ejecuta `gcmSetFlip → rsxFlushBuffer → gcmSetWaitFlip → while (gcmGetFlipStatus() != 0) usleep(200) → gcmResetFlipStatus`. El no-op evita el spin de SDL, pero RPCS3 nunca retira los flips y la cola (~64 entradas) se llena; el wait real retira los flips pero bloquea el hilo PPU. Ninguna combinación probada mantiene el loop más allá del frame 64.
+
+Conclusión: el único binario validado sigue siendo el respaldo `NOWAITFLIP`; no se envió ningún PKG a la consola mientras no haya un hito navegable.
 
 ## 🗺️ Avance
 
