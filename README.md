@@ -25,7 +25,7 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 - El log PS3 escribe telemetría en `/dev_hdd0/opentesarena_ps3.log` con timestamps, heartbeat 500ms, memoria y trazas `Loop:` / `phase NN`.
 - La cinemática FLC y la decodificación COL/IMG están implementadas.
 
-> ⚠️ **Limitación conocida:** ese binario alcanza `phase 63 present-ok` (~4 s) y luego se detiene: la cola de flips de SDL/RSX se llena. Por eso todavía no hay navegación sostenida ni despliegue a PS3 real.
+> ⚠️ **Limitación conocida:** ese binario alcanza `phase 63 present-ok` (~4 s) y luego se detiene: la cola de flips de SDL/RSX se llena. Por eso todavía no hay navegación sostenida. Los PKG enviados a PS3 real son diagnósticos; ninguno ha sido validado como jugable.
 
 ### Resultados de la sesión de diagnóstico (30 nov)
 
@@ -45,7 +45,15 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 
 **Desensamblado de `libSDL2.a` (`SDL_PSL1GHTrender.o`):** `PSL1GHT_RenderPresent()` ejecuta `gcmSetFlip → rsxFlushBuffer → gcmSetWaitFlip → while (gcmGetFlipStatus() != 0) usleep(200) → gcmResetFlipStatus`. El no-op evita el spin de SDL, pero RPCS3 nunca retira los flips y la cola (~64 entradas) se llena; el wait real retira los flips pero bloquea el hilo PPU. Ninguna combinación probada mantiene el loop más allá del frame 64.
 
-Conclusión: el único binario validado sigue siendo el respaldo `NOWAITFLIP`; no se envió ningún PKG a la consola mientras no haya un hito navegable.
+Conclusión: el único binario validado en emulador sigue siendo el respaldo `NOWAITFLIP`. A petición explícita se generaron PKG de diagnóstico para PS3 real:
+
+| PKG | Resultado |
+|---|---|
+| `OpenTESArena_PS3_0.1-1130-0727.pkg` | ❌ EBOOT `.fake.self`: error `829-53-0` / `80029530` |
+| `OpenTESArena_PS3_0.1-1130-0751.pkg` | ⚠️ EBOOT `make_self_npdrm` instalado, pero pantalla negra: faltaban los datos de Arena |
+| `OpenTESArena_PS3_0.1-1130-0818.pkg` | 🟡 PKG de datos/extras preparado y respaldado; pendiente de instalación tras reiniciar la consola |
+
+En todos los casos el PKG se borró de `/dev_hdd0/packages/` después de confirmar la instalación. El PKG de extras incluye el EBOOT npdrm, `options/options-default.txt`, `data/` y `ARENA/` con `ACD.EXE`, `GLOBAL.BSA`, `.DAT`, `.COL`, `.CEL`, `.MNU`, `.LGT`, `.RCI`, `.FLC`, `.65`, `.TXT`, `TITLE.IMG` y los `.MIF` sueltos; excluye PDFs, instaladores y `webcache.zip`. Se regenera con `ps3/tools/build_extras_pkg.sh`.
 
 ## 🗺️ Avance
 
@@ -57,7 +65,7 @@ Conclusión: el único binario validado sigue siendo el respaldo `NOWAITFLIP`; n
 | 3 | Cinemática FLC + MainMenu visibles en RPCS3 | ✅ Hecho |
 | 4 | Input de mando, audio y navegación real de menús | 🚧 Input confirmado; navegación bloqueada por el cuelga del frame 63 |
 | 5 | Física/jugabilidad adaptada a PS3 (sin Jolt completo) | ⏳ Pendiente |
-| 6 | Empaquetado `.pkg` y pruebas en PS3 real | ⏳ Pendiente |
+| 6 | Empaquetado `.pkg` y pruebas en PS3 real | 🚧 PKG de diagnóstico instalado; datos agregados, prueba pendiente |
 
 ## 🧠 Hallazgos técnicos
 
