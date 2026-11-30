@@ -6,7 +6,7 @@ export PSL1GHT=$PS3DEV
 export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin
 E=../juego-original
 FL="-std=gnu++20 -fpermissive -D_GNU_SOURCE -DNDEBUG -D__PS3__ -mcpu=cell -O1 -w -c -include compat/ps3_compat.h"
-INC="-Icompat/components -Icompat -Icompat/Jolt -I$E -I$E/OpenTESArena/src -I$E/OpenTESArena/src/Rendering -I$E/OpenTESArena/src/Audio -I$E/OpenTESArena/src/Collision -I$E/components -I$PS3DEV/portlibs/ppu/include/SDL2 -I$PS3DEV/portlibs/ppu/include -I$PS3DEV/ppu/include"
+INC="-Icompat/components -Icompat -Icompat/Jolt -I$E -I$E/OpenTESArena/src -I$E/OpenTESArena/src/Rendering -I$E/OpenTESArena/src/Audio -I$E/OpenTESArena/src/Collision -I$E/components -I$E/components/utilities -I$PS3DEV/portlibs/ppu/include/SDL2 -I$PS3DEV/portlibs/ppu/include -I$PS3DEV/ppu/include"
 mkdir -p obj_full
 # Temporarily replace debug header (relative includes bypass -I)
 cp $E/components/debug/Debug.h $E/components/debug/Debug.h.ps3bak

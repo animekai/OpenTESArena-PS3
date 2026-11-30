@@ -21,10 +21,24 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 ## ✅ Hito actual
 
 - El motor completo compila/enlaza (297 fuentes) y genera `.fake.self`.
-- RPCS3 llega al loop estable del juego.
-- Se reproduce la cinemática FLC y se muestra el **MainMenu**.
-- Se corrigió la pantalla negra en PS3: en SDL2/PS3 se renderiza directo al framebuffer (evitando `SDL_TEXTUREACCESS_TARGET`).
-- El log PS3 escribe telemetría en `/dev_hdd0/opentesarena_ps3.log` con timestamps, heartbeat 500ms y memoria.
+- RPCS3 llega al loop del juego y muestra el **MainMenu** (espada y textos) con el binario `OpenTESArena_PS3_0.1-1129-NOWAITFLIP.fake.self`, respaldado en `backups/stable-nowaitflip/` (MD5 `ab26a77b6f230579aad42c6bcf158dec`).
+- El log PS3 escribe telemetría en `/dev_hdd0/opentesarena_ps3.log` con timestamps, heartbeat 500ms, memoria y trazas `Loop:` / `phase NN`.
+- La cinemática FLC y la decodificación COL/IMG están implementadas.
+
+> ⚠️ **Limitación conocida:** ese binario alcanza `phase 63 present-ok` (~4 s) y luego se detiene: la cola de flips de SDL/RSX se llena. Por eso todavía no hay navegación sostenida ni despliegue a PS3 real.
+
+### Resultados de la sesión de diagnóstico (30 nov)
+
+| Variante | Resultado en RPCS3 |
+|---|---|
+| `NOWAITFLIP` (binario de las 20:54) | ✅ Menú visible, heartbeats y frames hasta 63 |
+| Recompilación de `Game.cpp` / renderer | ❌ Cuelga tras `Game::init OK` (`prepareStartupContext` / `handleContextChanges`) |
+| `gcmResetFlipStatus()` en init o en el wrapper | ❌ Rompe el arranque |
+| `--wrap=gcmSetWaitFlip` no-op, sin wrapper, `gcmSetFlipImmediate`, espera antes del flip | ❌ Ninguno supera el cuelga del build recompilado |
+| Builds limpios (`obj_clean`) | ❌ Cuelgan en constructores estáticos antes de `main()` |
+| VSync `Auto` en RPCS3 | ❌ No cambia el límite del frame 63 |
+
+Conclusión: el único binario validado es el respaldo `NOWAITFLIP`; no se recompiló ni se envió ningún PKG a la consola mientras no haya un hito navegable.
 
 ## 🗺️ Avance
 
@@ -34,7 +48,7 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 | 1 | Carga de clases base del motor (VFS, BSA, IMG, COL) y pantalla de título | ✅ Hecho |
 | 2 | Motor completo compilando/enlazando y loop estable en RPCS3 | ✅ Hecho |
 | 3 | Cinemática FLC + MainMenu visibles en RPCS3 | ✅ Hecho |
-| 4 | Input de mando, audio y navegación real de menús | 🚧 En progreso |
+| 4 | Input de mando, audio y navegación real de menús | 🚧 Input confirmado; navegación bloqueada por el cuelga del frame 63 |
 | 5 | Física/jugabilidad adaptada a PS3 (sin Jolt completo) | ⏳ Pendiente |
 | 6 | Empaquetado `.pkg` y pruebas en PS3 real | ⏳ Pendiente |
 
@@ -45,6 +59,8 @@ Hacer correr **[OpenTESArena](https://github.com/afritz1/OpenTESArena)**, un mot
 - **Logging PS3:** evitar `static` en headers para estado de log; usar singleton compartido entre unidades de traducción.
 - **C++/toolchain:** compilación con `ppu-g++` y flags de compatibilidad; `std::thread`/partes de libstdc++ no son confiables en este entorno, por eso hay shims en `ps3/compat/`.
 - **RPCS3:** arrancar con `.fake.self`; el `.elf` crudo no es la ruta correcta.
+- **RSX/GCM:** `gcmResetFlipStatus()` (en init del renderer o en un wrapper de `gcmSetWaitFlip`) impide que el juego entre al loop. Evitarlo en PS3.
+- **SDL2/PS3:** `SDL_RenderPresent()` encola `gcmSetFlip()` sin esperar a que retire el flip anterior; la cola se llena cerca del frame 63. Las variantes de wrapper probadas no resolvieron el cuelga sin romper el arranque.
 
 ## 📁 Estructura
 

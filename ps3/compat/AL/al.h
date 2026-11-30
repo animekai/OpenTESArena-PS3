@@ -635,4 +635,21 @@ typedef short ALshort; typedef unsigned short ALushort; typedef void ALvoid;
 #define AL_VOCAL_MORPHER_WAVEFORM_SINUSOID 0
 #define AL_VOCAL_MORPHER_WAVEFORM_TRIANGLE 0
 
-#include "al_fn.h"
+
+static inline ALboolean alIsExtensionPresent(const ALchar*){return AL_FALSE;}
+
+static inline void alGenSources(ALsizei,ALuint*){} static inline void alDeleteSources(ALsizei,const ALuint*){}
+static inline void alGenBuffers(ALsizei,ALuint*){} static inline void alDeleteBuffers(ALsizei,const ALuint*){}
+static inline void alSourcei(ALuint,ALenum,ALint){} static inline void alSourcef(ALuint,ALenum,ALfloat){}
+static inline void alSource3f(ALuint,ALenum,ALfloat,ALfloat,ALfloat){} static inline void alSourcefv(ALuint,ALenum,const ALfloat*){}
+static inline void alSourcePlay(ALuint){} static inline void alSourceStop(ALuint){} static inline void alSourceRewind(ALuint){} static inline void alSourcePause(ALuint){}
+static inline void alGetSourcei(ALuint,ALenum,ALint*v){if(v)*v=AL_STOPPED;}
+static inline void alGetSourcef(ALuint,ALenum,ALfloat*v){if(v)*v=0;}
+static inline void alSourceQueueBuffers(ALuint,ALsizei,const ALuint*){} static inline void alSourceUnqueueBuffers(ALuint,ALsizei,ALuint*){}
+static inline void alBufferData(ALuint,ALenum,const ALvoid*,ALsizei,ALsizei){}
+static inline void alListenerf(ALenum,ALfloat){} static inline void alListenerfv(ALenum,const ALfloat*){} static inline void alListener3f(ALenum,ALfloat,ALfloat,ALfloat){}
+static inline void alDopplerFactor(ALfloat){} static inline void alSpeedOfSound(ALfloat){} static inline void alDistanceModel(ALenum){}
+static inline ALboolean alIsSource(ALuint){return AL_FALSE;} static inline ALboolean alIsBuffer(ALuint){return AL_FALSE;}
+
+static inline ALint alGetInteger(ALenum){return 0;}
+static inline ALenum alGetError(void){return AL_NO_ERROR;}
